@@ -431,6 +431,16 @@ img {
   animation: theme-toggle-spin var(--duration-4) var(--ease-out);
 }
 
+.route-fade {
+  animation: route-fade var(--duration-2) var(--ease-out);
+}
+
+@keyframes route-fade {
+  from {
+    opacity: 0.5;
+  }
+}
+
 @keyframes theme-toggle-spin {
   0% {
     transform: scale(0.5) rotate(-90deg);

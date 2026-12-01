@@ -6,6 +6,7 @@ import { Nav } from '@/components/Nav'
 import { SearchBar } from '@/components/SearchBar'
 import { StickyHeader } from '@/components/StickyHeader'
 import { SwipeNav } from '@/components/SwipeNav'
+import { RouteFade } from '@/components/RouteFade'
 import { GitHubIcon, LinkedInIcon, MediumIcon, EmailIcon, PenIcon, FolderIcon, UserIcon, ShieldIcon } from '@/components/Icons'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_IMAGE } from '@/lib/site'
 import './globals.css'
@@ -106,7 +107,9 @@ export default function RootLayout({
         </StickyHeader>
 
         <SwipeNav />
-        <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}>
+          <RouteFade>{children}</RouteFade>
+        </main>
 
         <footer className="footer">
           <div className="container footer-content">
