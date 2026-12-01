@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: Props) {
         <p className="project-lede">{project.description}</p>
         {(project.status || project.license || project.privateSource) && (
           <p className="project-facts">
-            {project.status && <span className={`status-badge status-${project.status}`}>{project.status}</span>}
+            {project.status && <span className="status-badge">{project.status}</span>}
             {project.license && <span>{project.license}</span>}
             {project.privateSource && <span>Source: private</span>}
           </p>

@@ -31,7 +31,7 @@ export function ProjectCards({ projects, columns = 3, wide = false }: Props) {
               sizes={wide ? '(min-width: 1200px) 720px, (min-width: 768px) 55vw, 100vw' : CARD_SIZES[columns]}
             />
             {project.status && (
-              <span className={`status-badge status-${project.status} card-status`}>{project.status}</span>
+              <span className="status-badge card-status">{project.status}</span>
             )}
           </div>
           <div className="card-content">
