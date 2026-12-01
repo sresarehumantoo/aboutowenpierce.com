@@ -448,13 +448,24 @@ img {
 }
 
 .typewriter-cursor {
+  --cursor-blink: 1.06s;
   display: inline-block;
-  animation: typewriter-blink 1.06s ease-in-out infinite;
+  animation: typewriter-blink var(--cursor-blink) ease-in-out infinite;
+}
+
+.typewriter-cursor-done {
+  animation:
+    typewriter-blink var(--cursor-blink) ease-in-out 2,
+    typewriter-cursor-out var(--duration-4) ease calc(var(--cursor-blink) * 2) forwards;
 }
 
 @keyframes typewriter-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+@keyframes typewriter-cursor-out {
+  to { opacity: 0; }
 }
 
 .header-actions {
@@ -924,17 +935,29 @@ a.card {
   margin-bottom: 0.5rem;
 }
 
-/* Current position pulse */
-.timeline-item-current::before {
-  animation: timeline-pulse 2s ease-in-out infinite;
+/* Current position pulse: a ring over the dot's outline that grows and fades a few times. */
+.timeline-item-current::after {
+  content: '';
+  position: absolute;
+  left: calc(-2rem - 10px);
+  top: calc(0.5rem - 2px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--timeline-color);
+  opacity: 0;
+  pointer-events: none;
+  animation: timeline-pulse 2s var(--ease-out) 3;
 }
 
 @keyframes timeline-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 2px var(--timeline-color);
+  from {
+    transform: scale(1);
+    opacity: 0.8;
   }
-  50% {
-    box-shadow: 0 0 0 4px var(--timeline-color), 0 0 12px var(--timeline-color);
+  to {
+    transform: scale(2.2);
+    opacity: 0;
   }
 }
 

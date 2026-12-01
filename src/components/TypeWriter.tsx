@@ -30,7 +30,7 @@ export function TypeWriter({ text, delay = 100, className, style }: TypeWriterPr
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.slice(0, count)}
-        <span className="typewriter-cursor">|</span>
+        <span className={`typewriter-cursor${count >= text.length ? ' typewriter-cursor-done' : ''}`}>|</span>
       </span>
     </span>
   )
