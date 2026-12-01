@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Project } from '@/lib/content'
+import { CARD_SIZES } from './PostCards'
 
 interface Props {
   projects: Project[]
@@ -27,6 +28,7 @@ export function ProjectCards({ projects, columns = 3, wide = false }: Props) {
               alt={`${project.title} - project thumbnail`}
               width={1200}
               height={630}
+              sizes={wide ? '(min-width: 1200px) 720px, (min-width: 768px) 55vw, 100vw' : CARD_SIZES[columns]}
             />
             {project.status && (
               <span className={`status-badge status-${project.status} card-status`}>{project.status}</span>

@@ -3,6 +3,12 @@ import Image from 'next/image'
 import type { Post } from '@/lib/content'
 import { formatDate } from '@/lib/format'
 
+// Upper bounds of the rendered card width for the grids in globals.css.
+export const CARD_SIZES = {
+  2: '(min-width: 1200px) 660px, (min-width: 700px) 50vw, 100vw',
+  3: '(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw',
+}
+
 interface Props {
   posts: Post[]
   columns?: 2 | 3
@@ -27,6 +33,7 @@ export function PostCards({ posts, columns = 3 }: Props) {
               alt={`${post.title} - blog post thumbnail`}
               width={1200}
               height={630}
+              sizes={CARD_SIZES[columns]}
             />
           </div>
           <div className="card-content">
