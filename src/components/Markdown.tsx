@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import { Children, type ReactElement } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -115,7 +115,10 @@ export function Markdown({ content }: MarkdownProps) {
           rel={isExternal ? 'noopener noreferrer' : undefined}
           {...props}
         >
-          {children}
+          {'data-footnote-backref' in props
+            ? // U+FE0E keeps iOS from drawing the back arrow as a color emoji.
+              Children.map(children, (child) => (child === '\u21a9' ? '\u21a9\ufe0e' : child))
+            : children}
         </a>
       )
     },
