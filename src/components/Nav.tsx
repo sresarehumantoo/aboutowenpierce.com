@@ -69,8 +69,20 @@ export function Nav() {
         indicator.style.opacity = '0'
         return
       }
-      indicator.style.transform = `translateX(${activeItem.offsetLeft}px)`
-      indicator.style.width = `${activeItem.offsetWidth}px`
+      const width = activeItem.offsetWidth
+      const target = `translateX(${activeItem.offsetLeft}px)`
+      // Width snaps to the target; a scaleX that starts at the old visual width and eases to 1
+      // makes it look animated without transitioning a layout property.
+      const current = new DOMMatrix(getComputedStyle(indicator).transform)
+      const startWidth = indicator.offsetWidth * current.a
+      indicator.style.width = `${width}px`
+      if (startWidth > 0 && width > 0 && indicator.classList.contains('nav-indicator-ready')) {
+        indicator.style.transition = 'none'
+        indicator.style.transform = `translateX(${current.e}px) scaleX(${startWidth / width})`
+        indicator.getBoundingClientRect()
+        indicator.style.transition = ''
+      }
+      indicator.style.transform = target
       indicator.style.opacity = '1'
     }
 
