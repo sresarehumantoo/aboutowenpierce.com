@@ -12,6 +12,8 @@ const codeStyle = {
   comment: { ...oneDark.comment, color: '#9ca3af' },
   prolog: { ...oneDark.prolog, color: '#9ca3af' },
   cdata: { ...oneDark.cdata, color: '#9ca3af' },
+  'code[class*="language-"]': { ...oneDark['code[class*="language-"]'], fontFamily: 'var(--font-mono)' },
+  'pre[class*="language-"]': { ...oneDark['pre[class*="language-"]'], fontFamily: 'var(--font-mono)' },
 }
 
 interface MarkdownProps {

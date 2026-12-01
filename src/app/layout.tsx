@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Inter } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Nav } from '@/components/Nav'
 import { SearchBar } from '@/components/SearchBar'
@@ -15,6 +15,12 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
 })
 
 // 'unsafe-inline' scripts carry Next's hydration payload, since a static export has no
@@ -59,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         {/* GitHub Pages cannot send headers, so the CSP rides in a meta tag (which ignores
             frame-ancestors). */}
