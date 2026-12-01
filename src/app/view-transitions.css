@@ -37,33 +37,33 @@ html:not(.theme-transition) .header {
 ::view-transition-old(.page),
 ::view-transition-old(.page-forward),
 ::view-transition-old(.page-back) {
-  animation: var(--duration-2) var(--ease-out) both vt-fade-out;
+  animation: var(--duration-3) var(--ease-out) both vt-fade-out;
 }
 
 ::view-transition-new(.page),
 ::view-transition-new(.page-forward),
 ::view-transition-new(.page-back) {
-  animation: var(--duration-2) var(--ease-out) both vt-fade-in;
+  animation: var(--duration-4) var(--ease-out) both vt-fade-in;
 }
 
 ::view-transition-old(.page-forward) {
   --vt-shift: -6px;
-  animation: var(--duration-2) var(--ease-out) both vt-fade-out, var(--duration-2) var(--ease-out) both vt-shift-out;
+  animation: var(--duration-3) var(--ease-out) both vt-fade-out, var(--duration-3) var(--ease-out) both vt-shift-out;
 }
 
 ::view-transition-new(.page-forward) {
   --vt-shift: 6px;
-  animation: var(--duration-2) var(--ease-out) both vt-fade-in, var(--duration-2) var(--ease-out) both vt-shift-in;
+  animation: var(--duration-4) var(--ease-out) both vt-fade-in, var(--duration-4) var(--ease-out) both vt-shift-in;
 }
 
 ::view-transition-old(.page-back) {
   --vt-shift: 6px;
-  animation: var(--duration-2) var(--ease-out) both vt-fade-out, var(--duration-2) var(--ease-out) both vt-shift-out;
+  animation: var(--duration-3) var(--ease-out) both vt-fade-out, var(--duration-3) var(--ease-out) both vt-shift-out;
 }
 
 ::view-transition-new(.page-back) {
   --vt-shift: -6px;
-  animation: var(--duration-2) var(--ease-out) both vt-fade-in, var(--duration-2) var(--ease-out) both vt-shift-in;
+  animation: var(--duration-4) var(--ease-out) both vt-fade-in, var(--duration-4) var(--ease-out) both vt-shift-in;
 }
 
 html.theme-transition::view-transition-old(root),
@@ -81,12 +81,12 @@ html.theme-transition::view-transition-new(root) {
 
   ::view-transition-old(.page-forward),
   ::view-transition-old(.page-back) {
-    animation: var(--duration-2) var(--ease-out) both vt-fade-out;
+    animation: var(--duration-3) var(--ease-out) both vt-fade-out;
   }
 
   ::view-transition-new(.page-forward),
   ::view-transition-new(.page-back) {
-    animation: var(--duration-2) var(--ease-out) both vt-fade-in;
+    animation: var(--duration-4) var(--ease-out) both vt-fade-in;
   }
 }
 
