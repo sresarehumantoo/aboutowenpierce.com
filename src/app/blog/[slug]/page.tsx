@@ -7,7 +7,6 @@ import { pageMetadata } from '@/lib/site'
 import { Markdown } from '@/components/Markdown'
 import { BlogPostJsonLd } from '@/components/JsonLd'
 import { CoverImage } from '@/components/CoverImage'
-import { PageTransition } from '@/components/PageTransition'
 
 export const dynamicParams = false
 
@@ -42,41 +41,39 @@ export default async function PostPage({ params }: Props) {
   const project = post.project ? getProjectBySlug(post.project) : null
 
   return (
-    <PageTransition>
-      <article className="post">
-        <BlogPostJsonLd
-          title={post.title}
-          description={post.excerpt}
-          slug={post.slug}
-          publishedAt={post.publishedAt}
-          image={post.featuredImage}
-        />
+    <article className="post">
+      <BlogPostJsonLd
+        title={post.title}
+        description={post.excerpt}
+        slug={post.slug}
+        publishedAt={post.publishedAt}
+        image={post.featuredImage}
+      />
 
-        <header className="post-header container">
-          <h1 className="post-title">{post.title}</h1>
-          <p className="post-meta">
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-            <span aria-hidden="true">&middot;</span>
-            <span>{readingMinutes(post.content)} min read</span>
+      <header className="post-header container">
+        <h1 className="post-title">{post.title}</h1>
+        <p className="post-meta">
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{readingMinutes(post.content)} min read</span>
+        </p>
+      </header>
+
+      {post.featuredImage && <CoverImage src={post.featuredImage} />}
+
+      <div className="post-content" style={{ paddingTop: 0 }}>
+        <Markdown content={post.content} />
+      </div>
+
+      {project && (
+        <footer className="post-footer">
+          <p className="post-project">
+            Part of <Link href={`/projects/${project.slug}`}>{project.title}</Link>: {project.description}
           </p>
-        </header>
+        </footer>
+      )}
 
-        {post.featuredImage && <CoverImage src={post.featuredImage} />}
-
-        <div className="post-content" style={{ paddingTop: 0 }}>
-          <Markdown content={post.content} />
-        </div>
-
-        {project && (
-          <footer className="post-footer">
-            <p className="post-project">
-              Part of <Link href={`/projects/${project.slug}`}>{project.title}</Link>: {project.description}
-            </p>
-          </footer>
-        )}
-
-        <div className="reading-progress" aria-hidden="true" />
-      </article>
-    </PageTransition>
+      <div className="reading-progress" aria-hidden="true" />
+    </article>
   )
 }

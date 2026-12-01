@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { SearchResults } from '@/components/SearchResults'
-import { PageTransition } from '@/components/PageTransition'
 
 export const metadata: Metadata = {
   title: 'Search',
@@ -11,14 +10,12 @@ export const metadata: Metadata = {
 
 export default function SearchPage() {
   return (
-    <PageTransition>
-      <div className="section">
-        <div className="container">
-          <Suspense fallback={<div className="search-results" />}>
-            <SearchResults />
-          </Suspense>
-        </div>
+    <div className="section">
+      <div className="container">
+        <Suspense fallback={<div className="search-results" />}>
+          <SearchResults />
+        </Suspense>
       </div>
-    </PageTransition>
+    </div>
   )
 }

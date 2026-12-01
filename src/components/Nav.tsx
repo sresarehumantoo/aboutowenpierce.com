@@ -58,11 +58,6 @@ export function Nav() {
 
   const activeIndex = navLinks.findIndex((link) => isActive(link.href))
 
-  const transitionTypesFor = (index: number) => {
-    if (activeIndex === -1 || index === activeIndex) return undefined
-    return [index > activeIndex ? 'nav-forward' : 'nav-back']
-  }
-
   useEffect(() => {
     const nav = navRef.current
     const indicator = indicatorRef.current
@@ -142,7 +137,6 @@ export function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              transitionTypes={transitionTypesFor(index)}
               className={`nav-item nav-logo ${isActive(link.href) ? 'active' : ''}`}
               aria-current={isActive(link.href) ? 'page' : undefined}
               onClick={(e) => { handleLogoClick(); handleNavClick(e, link.href); }}
@@ -154,7 +148,6 @@ export function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              transitionTypes={transitionTypesFor(index)}
               className={`nav-item ${isActive(link.href) ? 'active' : ''}`}
               aria-current={isActive(link.href) ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, link.href)}
@@ -174,7 +167,6 @@ export function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              transitionTypes={transitionTypesFor(index)}
               className={`nav-mobile-item ${active ? 'active' : ''}`}
               aria-label={link.label}
               aria-current={active ? 'page' : undefined}

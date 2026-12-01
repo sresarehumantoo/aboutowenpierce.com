@@ -1,115 +1,13 @@
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
+/* Only the theme switch uses a view transition. Route changes don't: the snapshot the
+   browser takes first holds the old page on screen while the new one renders. */
 
 /* The overlay would otherwise swallow clicks for the length of the transition. */
 ::view-transition {
   pointer-events: none;
 }
 
-/* Page content is pulled out into its own groups, so the root only holds the header,
-   footer and background. Swap it instantly so they never fade or ghost. */
-html:not(.theme-transition)::view-transition-old(root),
-html:not(.theme-transition)::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html:not(.theme-transition) .header {
-  view-transition-name: site-header;
-}
-
-::view-transition-group(site-header) {
-  animation: none;
-  z-index: 100;
-}
-
-::view-transition-old(site-header) {
-  display: none;
-}
-
-::view-transition-new(site-header) {
-  animation: none;
-}
-
-::view-transition-old(.page),
-::view-transition-old(.page-forward),
-::view-transition-old(.page-back) {
-  animation: var(--duration-3) var(--ease-out) both vt-fade-out;
-}
-
-::view-transition-new(.page),
-::view-transition-new(.page-forward),
-::view-transition-new(.page-back) {
-  animation: var(--duration-4) var(--ease-out) both vt-fade-in;
-}
-
-::view-transition-old(.page-forward) {
-  --vt-shift: -6px;
-  animation: var(--duration-3) var(--ease-out) both vt-fade-out, var(--duration-3) var(--ease-out) both vt-shift-out;
-}
-
-::view-transition-new(.page-forward) {
-  --vt-shift: 6px;
-  animation: var(--duration-4) var(--ease-out) both vt-fade-in, var(--duration-4) var(--ease-out) both vt-shift-in;
-}
-
-::view-transition-old(.page-back) {
-  --vt-shift: 6px;
-  animation: var(--duration-3) var(--ease-out) both vt-fade-out, var(--duration-3) var(--ease-out) both vt-shift-out;
-}
-
-::view-transition-new(.page-back) {
-  --vt-shift: -6px;
-  animation: var(--duration-4) var(--ease-out) both vt-fade-in, var(--duration-4) var(--ease-out) both vt-shift-in;
-}
-
-html.theme-transition::view-transition-old(root),
-html.theme-transition::view-transition-new(root) {
+::view-transition-old(root),
+::view-transition-new(root) {
   animation-duration: var(--duration-3);
   animation-timing-function: var(--ease-out);
-}
-
-/* React starts these transitions itself and does not check the motion preference. Keep the
-   brief fade, which carries no movement, and drop the shifts. */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-  }
-
-  ::view-transition-old(.page-forward),
-  ::view-transition-old(.page-back) {
-    animation: var(--duration-3) var(--ease-out) both vt-fade-out;
-  }
-
-  ::view-transition-new(.page-forward),
-  ::view-transition-new(.page-back) {
-    animation: var(--duration-4) var(--ease-out) both vt-fade-in;
-  }
-}
-
-@keyframes vt-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes vt-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes vt-shift-out {
-  to {
-    translate: var(--vt-shift) 0;
-  }
-}
-
-@keyframes vt-shift-in {
-  from {
-    translate: var(--vt-shift) 0;
-  }
 }

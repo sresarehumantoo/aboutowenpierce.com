@@ -1,7 +1,6 @@
 import { GitHubIcon, LinkedInIcon, MediumIcon, EmailIcon } from '@/components/Icons'
 import { pageMetadata } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
-import { PageTransition } from '@/components/PageTransition'
 
 export const metadata = pageMetadata({
   title: 'Contact',
@@ -11,7 +10,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <PageTransition>
+    <>
       <PageHero
         title="Get in Touch"
         subtitle="Have a question or want to work together? I'd love to hear from you."
@@ -84,6 +83,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </PageTransition>
+    </>
   )
 }

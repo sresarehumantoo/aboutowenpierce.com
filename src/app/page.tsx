@@ -6,7 +6,6 @@ import { HeroSection } from '@/components/HeroSection'
 import { WebsiteJsonLd } from '@/components/JsonLd'
 import { PostCards } from '@/components/PostCards'
 import { ProjectCards } from '@/components/ProjectCards'
-import { PageTransition } from '@/components/PageTransition'
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: '/' }),
@@ -18,7 +17,7 @@ export default function HomePage() {
   const projects = getProjects({ limit: 3, featured: true })
 
   return (
-    <PageTransition>
+    <>
       <WebsiteJsonLd />
       <HeroSection />
 
@@ -45,6 +44,6 @@ export default function HomePage() {
           <ProjectCards projects={projects} columns={3} />
         </div>
       </section>
-    </PageTransition>
+    </>
   )
 }

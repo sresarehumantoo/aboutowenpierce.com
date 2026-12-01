@@ -2,7 +2,6 @@ import { getProjects } from '@/lib/content'
 import { ProjectCards } from '@/components/ProjectCards'
 import { pageMetadata } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
-import { PageTransition } from '@/components/PageTransition'
 
 export const metadata = pageMetadata({
   title: 'Projects',
@@ -16,7 +15,7 @@ export default function ProjectsPage() {
   const rest = projects.filter((project) => !project.featured)
 
   return (
-    <PageTransition>
+    <>
       <PageHero
         title="Projects"
         subtitle="Security tooling and infrastructure I build and maintain."
@@ -34,6 +33,6 @@ export default function ProjectsPage() {
           )}
         </div>
       </section>
-    </PageTransition>
+    </>
   )
 }

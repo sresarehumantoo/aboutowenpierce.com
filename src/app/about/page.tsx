@@ -4,7 +4,6 @@ import { formatDate as formatFullDate } from '@/lib/format'
 import { PersonJsonLd } from '@/components/JsonLd'
 import { pageMetadata } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
-import { PageTransition } from '@/components/PageTransition'
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -26,7 +25,7 @@ export default function AboutPage() {
   const otherCerts = certifications.filter((c) => !c.description)
 
   return (
-    <PageTransition>
+    <>
       <PersonJsonLd />
       <PageHero
         title="About Me"
@@ -229,6 +228,6 @@ export default function AboutPage() {
           )}
         </div>
       </section>
-    </PageTransition>
+    </>
   )
 }

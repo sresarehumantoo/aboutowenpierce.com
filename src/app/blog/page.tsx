@@ -2,7 +2,6 @@ import { getPosts } from '@/lib/content'
 import { PostCards } from '@/components/PostCards'
 import { pageMetadata } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
-import { PageTransition } from '@/components/PageTransition'
 
 export const metadata = pageMetadata({
   title: 'Blog',
@@ -14,7 +13,7 @@ export default function BlogPage() {
   const posts = getPosts()
 
   return (
-    <PageTransition>
+    <>
       <PageHero
         title="Blog"
         subtitle="Engineer first, writer sometimes. Topics, trends, and mini-projects."
@@ -26,6 +25,6 @@ export default function BlogPage() {
           <PostCards posts={posts} columns={2} />
         </div>
       </section>
-    </PageTransition>
+    </>
   )
 }
