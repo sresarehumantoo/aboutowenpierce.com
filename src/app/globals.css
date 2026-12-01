@@ -2121,23 +2121,72 @@ a.card {
 }
 
 
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Reduced motion drops movement but keeps short opacity and color fades. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .header {
+    transition: opacity var(--duration-3) ease;
   }
 
-  .card:hover,
+  .header-hidden {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-3) ease, visibility 0s linear var(--duration-3);
+  }
+
+  a.card:hover,
   .contact-card:hover,
   .error-button:hover {
     transform: none;
+  }
+
+  .nav-indicator-ready {
+    transition: opacity var(--duration-3) ease;
+  }
+
+  .nav-mobile-item {
+    transition: color var(--duration-3) ease, background-color var(--duration-3) ease, box-shadow var(--duration-3) ease;
+  }
+
+  .nav-mobile-label {
+    transition: opacity var(--duration-3) ease;
+  }
+
+  .search-input-wrapper {
+    transition: opacity var(--duration-3) ease;
+  }
+
+  .theme-icon-spin,
+  .search-dropdown,
+  .search-loading,
+  .search-no-results,
+  .search-section-header,
+  .search-result {
+    animation-name: fade-in;
+  }
+
+  .search-result:nth-child(n) {
+    animation-delay: 0s;
+  }
+
+  .typewriter-cursor {
+    animation: none;
+  }
+
+  .typewriter-cursor-done {
+    animation: typewriter-cursor-out var(--duration-4) ease calc(var(--cursor-blink) * 2) forwards;
+  }
+
+  .timeline-item-current::after {
+    animation: none;
   }
 }
 
