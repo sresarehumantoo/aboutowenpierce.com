@@ -2743,3 +2743,9 @@ a.card {
     translate: none !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) and ((hover: none) or (pointer: coarse)) {
+  :is(a.card, a.contact-card, .btn):active {
+    scale: 0.97;
+  }
+}
