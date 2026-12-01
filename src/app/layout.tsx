@@ -65,7 +65,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior lets Next suspend smooth scrolling for its reset on a new page.
+    // Without it the reset to 0 animates, Next sees the page still scrolled and instead
+    // scrolls the page's first element to the top, which leaves the header height above it.
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* GitHub Pages cannot send headers, so the CSP rides in a meta tag (which ignores
             frame-ancestors). */}

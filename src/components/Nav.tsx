@@ -58,6 +58,11 @@ export function Nav() {
 
   const activeIndex = navLinks.findIndex((link) => isActive(link.href))
 
+  const transitionTypesFor = (index: number) => {
+    if (activeIndex === -1 || index === activeIndex) return undefined
+    return [index > activeIndex ? 'nav-forward' : 'nav-back']
+  }
+
   useEffect(() => {
     const nav = navRef.current
     const indicator = indicatorRef.current
@@ -113,11 +118,12 @@ export function Nav() {
       {/* Desktop Nav */}
       <nav className="nav nav-desktop" ref={navRef} aria-label="Main">
         <div className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
-        {navLinks.map((link) => (
+        {navLinks.map((link, index) => (
           link.isLogo ? (
             <Link
               key={link.href}
               href={link.href}
+              transitionTypes={transitionTypesFor(index)}
               className={`nav-item nav-logo ${isActive(link.href) ? 'active' : ''}`}
               aria-current={isActive(link.href) ? 'page' : undefined}
               onClick={(e) => { handleLogoClick(); handleNavClick(e, link.href); }}
@@ -129,6 +135,7 @@ export function Nav() {
             <Link
               key={link.href}
               href={link.href}
+              transitionTypes={transitionTypesFor(index)}
               className={`nav-item ${isActive(link.href) ? 'active' : ''}`}
               aria-current={isActive(link.href) ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, link.href)}
@@ -141,13 +148,14 @@ export function Nav() {
 
       {/* Mobile Nav */}
       <nav className="nav nav-mobile" aria-label="Main">
-        {navLinks.map((link) => {
+        {navLinks.map((link, index) => {
           const Icon = link.icon
           const active = isActive(link.href)
           return (
             <Link
               key={link.href}
               href={link.href}
+              transitionTypes={transitionTypesFor(index)}
               className={`nav-mobile-item ${active ? 'active' : ''}`}
               aria-label={link.label}
               aria-current={active ? 'page' : undefined}
