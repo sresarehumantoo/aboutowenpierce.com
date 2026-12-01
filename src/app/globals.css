@@ -1584,6 +1584,20 @@ a.card {
     color: var(--color-text-secondary);
     cursor: pointer;
     transition: color var(--duration-3) ease, background-color var(--duration-3) ease, box-shadow var(--duration-3) ease, opacity var(--duration-3) ease;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .search-mobile-toggle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-3) ease;
   }
 
   .search-mobile-toggle:hover {
@@ -1593,20 +1607,29 @@ a.card {
 
   /* Search toggle active state - gradient like nav items */
   .search-mobile-toggle.active {
-    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    background-color: transparent;
     color: #fff;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
   }
 
+  .search-mobile-toggle.active::before {
+    opacity: 1;
+  }
+
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .search-mobile-toggle.active {
+    :root:not([data-theme="light"]) .search-mobile-toggle::before {
       background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    }
+    :root:not([data-theme="light"]) .search-mobile-toggle.active {
       box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
     }
   }
 
-  :root[data-theme="dark"] .search-mobile-toggle.active {
+  :root[data-theme="dark"] .search-mobile-toggle::before {
     background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  }
+
+  :root[data-theme="dark"] .search-mobile-toggle.active {
     box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
   }
 
