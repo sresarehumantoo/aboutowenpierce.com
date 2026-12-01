@@ -79,17 +79,25 @@ export default function GlobalError({
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-          }
-          .error-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+            transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms ease;
           }
           .error-button-secondary {
             background: #27272a;
           }
-          .error-button-secondary:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          @media (hover: hover) and (pointer: fine) {
+            .error-button:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+              transition-duration: 180ms;
+            }
+            .error-button-secondary:hover {
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .error-button:hover {
+              transform: none;
+            }
           }
           @media (prefers-color-scheme: light) {
             body {
@@ -111,8 +119,10 @@ export default function GlobalError({
             .error-button {
               background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
             }
-            .error-button:hover {
-              box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+            @media (hover: hover) and (pointer: fine) {
+              .error-button:hover {
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+              }
             }
             .error-button-secondary {
               background: #f3f4f6;
