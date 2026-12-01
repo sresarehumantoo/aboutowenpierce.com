@@ -17,9 +17,11 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
+// Only post and project pages use it, so it isn't preloaded; Nav fetches it after hydration.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
+  preload: false,
   variable: '--font-jetbrains-mono',
 })
 

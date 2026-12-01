@@ -103,6 +103,25 @@ export function Nav() {
     return () => observer.disconnect()
   }, [activeIndex])
 
+  // React holds a route's view transition for up to 500ms while a font its new content needs
+  // is loading, and Firefox often doesn't finish even a local font load while the transition
+  // has rendering paused. So load up front the mono font (not preloaded, since only post and
+  // project pages use it) and the full-range local() fallback faces, which cost no download.
+  useEffect(() => {
+    const mono = getComputedStyle(document.documentElement).getPropertyValue('--font-jetbrains-mono')
+    if (mono) document.fonts.load(`1em ${mono}`).catch(() => {})
+    document.fonts.forEach((face) => {
+      if (face.status === 'unloaded' && /^U\+0-10FFFF$/i.test(face.unicodeRange)) face.load().catch(() => {})
+    })
+    // Firefox draws list bullets with an internal font it loads on first use, which isn't in
+    // document.fonts; laying out one hidden list item starts that load too.
+    const probe = document.createElement('li')
+    probe.style.cssText = 'position:absolute;visibility:hidden'
+    document.body.append(probe)
+    probe.getBoundingClientRect()
+    probe.remove()
+  }, [])
+
   const handleLogoClick = () => {
     if (!isSpinning) {
       setIsSpinning(true)
