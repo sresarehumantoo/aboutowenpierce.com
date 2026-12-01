@@ -361,12 +361,33 @@ img {
   cursor: pointer;
   transition: color var(--duration-3) ease, box-shadow var(--duration-3) ease;
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  position: relative;
+  isolation: isolate;
 }
 
-.theme-toggle:hover {
+/* Gradients can't be transitioned, so the hover gradient sits on its own layer and fades in. */
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-3) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    transition-duration: var(--duration-2);
+  }
+
+  .theme-toggle:hover::before {
+    opacity: 1;
+    transition-duration: var(--duration-2);
+  }
 }
 
 /* Dark mode theme toggle - purple gradient */
@@ -375,9 +396,13 @@ img {
     background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
     box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
   }
-  :root:not([data-theme="light"]) .theme-toggle:hover {
+  :root:not([data-theme="light"]) .theme-toggle::before {
     background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-theme="light"]) .theme-toggle:hover {
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+    }
   }
 }
 
@@ -386,9 +411,14 @@ img {
   box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
 }
 
-:root[data-theme="dark"] .theme-toggle:hover {
+:root[data-theme="dark"] .theme-toggle::before {
   background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .theme-toggle:hover {
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+  }
 }
 
 .theme-icon-wrapper {
