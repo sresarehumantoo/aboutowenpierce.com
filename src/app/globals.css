@@ -2635,7 +2635,8 @@ a.card {
        viewport top to its end meeting the viewport bottom. */
     animation-timeline: --post;
     animation-range: contain;
-    counter-reset: progress var(--progress);
+    /* WebKit hands the animated <integer> over as a fraction, which counter-reset rejects. */
+    counter-reset: progress round(down, var(--progress), 1);
   }
 
   .reading-progress::after {
