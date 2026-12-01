@@ -2017,11 +2017,25 @@ a.card {
 .markdown-content a {
   color: var(--color-primary);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--duration-3) ease, text-decoration-color var(--duration-3) ease, text-underline-offset var(--duration-3) ease;
 }
 
-.markdown-content a:hover {
-  color: var(--color-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .markdown-content a:hover {
+    color: var(--color-primary-hover);
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+    transition-duration: var(--duration-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-content a:hover {
+    text-underline-offset: 3px;
+  }
 }
 
 .markdown-content .code-block {
