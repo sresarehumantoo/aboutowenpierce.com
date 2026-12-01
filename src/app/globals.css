@@ -174,7 +174,6 @@ img {
   height: var(--header-height);
   overflow: visible;
   transition: transform var(--duration-3) var(--ease-out);
-  will-change: transform;
 }
 
 .header-hidden {
@@ -187,36 +186,6 @@ img {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  padding: 0.5rem;
-  border-radius: 10px;
-  transition: background-color var(--duration-3) ease, box-shadow var(--duration-3) ease;
-}
-
-.logo:hover {
-  background: var(--color-bg-secondary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-/* Dark mode logo hover shadows */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .logo:hover {
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
-  }
-}
-
-:root[data-theme="dark"] .logo:hover {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.logo-image {
-  height: 40px;
-  width: auto;
-  transition: transform var(--duration-3) var(--ease-out);
 }
 
 .logo-3d-container {
@@ -466,12 +435,6 @@ img {
 
 @keyframes typewriter-cursor-out {
   to { opacity: 0; }
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
 }
 
 /* Mobile Nav - hidden by default */
@@ -1392,7 +1355,7 @@ a.card {
 
 }
 
-/* Responsive - Mobile. Keep in sync with MOBILE_QUERY in Nav.tsx. */
+/* Responsive - Mobile */
 @media (max-width: 600px) {
   .post-cover {
     padding: 0;
@@ -1406,10 +1369,6 @@ a.card {
     justify-content: space-between;
     max-width: 100%;
     overflow: hidden;
-  }
-
-  .header-actions {
-    gap: 0.5rem;
   }
 
   /* Hide desktop nav, show mobile nav */
