@@ -62,8 +62,18 @@ export function ThemeToggle() {
   const toggleTheme = () => {
     setAnimating(true)
     const nextTheme: Theme = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light'
-    setStoredTheme(nextTheme)
-    applyTheme(nextTheme)
+    const update = () => {
+      setStoredTheme(nextTheme)
+      applyTheme(nextTheme)
+    }
+    const root = document.documentElement
+    if (typeof document.startViewTransition !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      update()
+    } else {
+      // The class switches the root from the route transition's instant swap to a crossfade.
+      root.classList.add('theme-transition')
+      document.startViewTransition(update).finished.finally(() => root.classList.remove('theme-transition'))
+    }
     setTimeout(() => setAnimating(false), 400)
   }
 

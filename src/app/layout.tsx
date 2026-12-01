@@ -9,6 +9,7 @@ import { SwipeNav } from '@/components/SwipeNav'
 import { GitHubIcon, LinkedInIcon, MediumIcon, EmailIcon, PenIcon, FolderIcon, UserIcon, ShieldIcon } from '@/components/Icons'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SOCIAL_IMAGE } from '@/lib/site'
 import './globals.css'
+import './view-transitions.css'
 
 const inter = Inter({
   subsets: ['latin'],
