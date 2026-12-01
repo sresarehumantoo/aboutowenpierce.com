@@ -59,7 +59,7 @@ export function SwipeNav() {
       if (Math.abs(dx) < MIN_DX || Math.abs(dx) < 2.5 * Math.abs(dy) || elapsed > MAX_MS) return
       if (window.getSelection()?.isCollapsed === false) return
       const next = navLinks[index + (dx < 0 ? 1 : -1)]
-      if (next) router.push(next.href)
+      if (next) router.push(next.href, { transitionTypes: [dx < 0 ? 'nav-forward' : 'nav-back'] })
     }
 
     const onCancel = () => { start = null }
