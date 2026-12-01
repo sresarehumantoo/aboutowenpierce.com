@@ -2723,3 +2723,23 @@ a.card {
     font-size: 1rem;
   }
 }
+
+/* Scroll reveal (ScrollReveal.tsx). It moves with translate so a card's hover lift, which
+   uses transform, keeps working. */
+[data-reveal='pending'] {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+[data-reveal='shown'] {
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    translate 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
