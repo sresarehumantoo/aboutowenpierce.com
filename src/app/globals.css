@@ -1842,6 +1842,128 @@ a.card {
   margin: 1.5rem 0 0.5rem;
 }
 
+.markdown-content :is(h2, h3, h4) {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.markdown-content .heading-anchor {
+  margin-left: 0.4em;
+  padding: 0 0.15em;
+  border-radius: 0.25rem;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .markdown-content .heading-anchor {
+    opacity: 0;
+    transition: opacity var(--duration-4) ease;
+  }
+
+  .markdown-content :is(h2, h3, h4):hover .heading-anchor {
+    opacity: 1;
+    transition-duration: var(--duration-2);
+  }
+
+  .markdown-content .heading-anchor:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+.markdown-content .heading-anchor:focus-visible {
+  opacity: 1;
+  transition: none;
+}
+
+.markdown-content {
+  --target-flash: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Dark mode's accent is a neutral gray that barely shows at low alpha. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .markdown-content {
+    --target-flash: color-mix(in srgb, var(--color-focus) 14%, transparent);
+  }
+}
+
+:root[data-theme="dark"] .markdown-content {
+  --target-flash: color-mix(in srgb, var(--color-focus) 14%, transparent);
+}
+
+.markdown-content :is(h2, h3, h4, [data-footnote-ref], .footnotes li):target {
+  border-radius: 0.25rem;
+  animation: target-flash 1.8s ease-in;
+}
+
+.markdown-content :is([data-footnote-ref], .footnotes li) {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.markdown-content sup:has(> [data-footnote-ref]) {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.markdown-content a[data-footnote-ref] {
+  padding: 0 0.15em;
+  margin-left: 0.05em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.markdown-content .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.markdown-content .footnotes ol {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.markdown-content .footnotes li {
+  margin-bottom: 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.markdown-content .footnotes li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-content .footnotes p {
+  margin-bottom: 0;
+}
+
+.markdown-content a[data-footnote-backref] {
+  margin-left: 0.25em;
+  padding: 0 0.15em;
+  border-radius: 0.25rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+}
+
+.markdown-content a[data-footnote-backref] sup {
+  font-size: 0.7em;
+}
+
+@keyframes target-flash {
+  from {
+    background-color: var(--target-flash);
+    box-shadow: 0 0 0 0.3em var(--target-flash);
+  }
+
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.3em transparent;
+  }
+}
+
 .markdown-content p {
   margin-bottom: 1.4em;
 }
@@ -1895,11 +2017,25 @@ a.card {
 .markdown-content a {
   color: var(--color-primary);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--duration-3) ease, text-decoration-color var(--duration-3) ease, text-underline-offset var(--duration-3) ease;
 }
 
-.markdown-content a:hover {
-  color: var(--color-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .markdown-content a:hover {
+    color: var(--color-primary-hover);
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+    transition-duration: var(--duration-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-content a:hover {
+    text-underline-offset: 3px;
+  }
 }
 
 .markdown-content .code-block {
@@ -1946,6 +2082,54 @@ a.card {
 .markdown-content .code-copy:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.08);
+}
+
+.markdown-content .code-copy-icons {
+  display: inline-grid;
+}
+
+.markdown-content .code-copy-icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-4) ease, transform var(--duration-4) ease;
+}
+
+.markdown-content .code-copy-check,
+.markdown-content .code-copy[data-copied] .code-copy-icon:not(.code-copy-check) {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.markdown-content .code-copy[data-copied] .code-copy-check {
+  opacity: 1;
+  transform: none;
+}
+
+.markdown-content .code-copy[data-copied] .code-copy-icon {
+  transition-duration: var(--duration-2);
+  transition-timing-function: var(--ease-out);
+}
+
+.markdown-content .code-copy[data-keyboard] .code-copy-icon {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .markdown-content .code-copy {
+    transition: background-color var(--duration-2) ease, color var(--duration-2) ease, transform var(--duration-1) ease-out;
+  }
+
+  /* Space on a focused button also sets :active; keep the press to pointer clicks. */
+  .markdown-content .code-copy:active:not(:focus-visible) {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-content .code-copy:active:not(:focus-visible),
+  .markdown-content .code-copy .code-copy-check,
+  .markdown-content .code-copy[data-copied] .code-copy-icon {
+    transform: none;
+  }
 }
 
 /* Tables (GFM) */
