@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <>
       <PageHero
         title="Privacy Policy"
-        subtitle="Last updated: November 25, 2026"
+        subtitle="Last updated: December 1, 2026"
       />
 
       <section className="section">
@@ -48,7 +48,8 @@ export default function PrivacyPage() {
               The Site has no contact forms, comment sections, or sign-ups, so nothing you type on it is sent
               anywhere. If you email me, the information you provide (such as your email address and message
               content) will only be used to respond to your inquiry. It is not shared with third parties or used
-              for marketing purposes.
+              for marketing purposes. Mail sent to the address on this Site is relayed by Cloudflare Email Routing to
+              a mailbox I keep with Google, so both handle it in transit and storage.
             </p>
 
             <h3>Search</h3>
@@ -111,7 +112,7 @@ export default function PrivacyPage() {
             <h2>Contact</h2>
             <p>
               For privacy-related questions or concerns, please contact me at{' '}
-              <a href="mailto:owenpierceee@gmail.com">owenpierceee@gmail.com</a>.
+              <a href="mailto:owen@aboutowenpierce.com">owen@aboutowenpierce.com</a>.
             </p>
           </div>
         </div>

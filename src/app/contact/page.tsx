@@ -21,14 +21,14 @@ export default function ContactPage() {
         <div className="container" style={{ maxWidth: '700px' }}>
           <div className="contact-grid">
             <a
-              href="mailto:owenpierceee@gmail.com"
+              href="mailto:owen@aboutowenpierce.com"
               className="contact-card"
             >
               <div className="contact-icon">
                 <EmailIcon size={32} />
               </div>
               <h2>Email</h2>
-              <p>owenpierceee@gmail.com</p>
+              <p>owen@aboutowenpierce.com</p>
               <span className="contact-cta">Send a message</span>
             </a>
 

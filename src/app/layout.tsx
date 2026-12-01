@@ -168,7 +168,7 @@ export default function RootLayout({
                   <MediumIcon size={20} />
                 </a>
                 <a
-                  href="mailto:owenpierceee@gmail.com"
+                  href="mailto:owen@aboutowenpierce.com"
                   aria-label="Email"
                   className="social-link"
                 >
