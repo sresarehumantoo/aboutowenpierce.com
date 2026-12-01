@@ -122,7 +122,7 @@ export function Markdown({ content }: MarkdownProps) {
         </a>
       )
     },
-    table({ children, ...props }) {
+    table({ node: _node, children, ...props }) {
       return (
         <div className="table-wrapper" tabIndex={0}>
           <table {...props}>{children}</table>
