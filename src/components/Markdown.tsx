@@ -29,10 +29,55 @@ function isSafeUrl(url: string): boolean {
   return true
 }
 
+type HastNode = { type: string; value?: string; children?: HastNode[] }
+
+function textOf(node: HastNode | undefined): string {
+  if (!node) return ''
+  if (node.type === 'text') return node.value ?? ''
+  return (node.children ?? []).map(textOf).join('')
+}
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/\s/g, '-')
+}
+
 export function Markdown({ content }: MarkdownProps) {
   if (!content) return null
 
+  const usedIds = new Set<string>()
+  function uniqueId(text: string): string {
+    const base = slugify(text) || 'section'
+    let id = base
+    for (let i = 1; usedIds.has(id); i++) id = `${base}-${i}`
+    usedIds.add(id)
+    return id
+  }
+
+  function heading(Tag: 'h2' | 'h3' | 'h4'): Components['h2'] {
+    return function Heading({ node, children, ...props }) {
+      // remark-gfm's footnote label heading already carries its own id.
+      if (props.id) return <Tag {...props}>{children}</Tag>
+      const title = textOf(node)
+      const id = uniqueId(title)
+      return (
+        <Tag id={id}>
+          {children}
+          <a className="heading-anchor" href={`#${id}`} aria-label={`Link to section: ${title}`}>
+            #
+          </a>
+        </Tag>
+      )
+    }
+  }
+
   const components: Components = {
+    h2: heading('h2'),
+    h3: heading('h3'),
+    h4: heading('h4'),
     // Fenced blocks arrive as <pre><code>; a fence without a language has no className,
     // so the block/inline decision has to be made here rather than in `code`.
     pre({ children }) {

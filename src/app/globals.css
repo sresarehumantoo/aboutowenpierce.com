@@ -1842,6 +1842,40 @@ a.card {
   margin: 1.5rem 0 0.5rem;
 }
 
+.markdown-content :is(h2, h3, h4) {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.markdown-content .heading-anchor {
+  margin-left: 0.4em;
+  padding: 0 0.15em;
+  border-radius: 0.25rem;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .markdown-content .heading-anchor {
+    opacity: 0;
+    transition: opacity var(--duration-4) ease;
+  }
+
+  .markdown-content :is(h2, h3, h4):hover .heading-anchor {
+    opacity: 1;
+    transition-duration: var(--duration-2);
+  }
+
+  .markdown-content .heading-anchor:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+.markdown-content .heading-anchor:focus-visible {
+  opacity: 1;
+  transition: none;
+}
+
 .markdown-content p {
   margin-bottom: 1.4em;
 }
