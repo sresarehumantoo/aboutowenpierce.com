@@ -201,7 +201,11 @@ export function SearchBar() {
           placeholder="Search..."
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
-          onFocus={() => query.trim().length >= 2 && setIsOpen(true)}
+          onFocus={() => {
+            // Start fetching the index while the first query is still being typed.
+            loadSearchIndex().catch(() => {})
+            if (query.trim().length >= 2) setIsOpen(true)
+          }}
           onKeyDown={handleKeyDown}
         />
         {isExpanded && (
