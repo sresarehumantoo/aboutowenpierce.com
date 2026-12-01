@@ -42,9 +42,10 @@ export default function AboutPage() {
                 src="/images/profile.jpg"
                 alt="Owen Pierce - Security Engineer"
                 fill
-                sizes="(max-width: 768px) 100vw, 280px"
+                sizes="320px"
                 className="about-image"
-                priority
+                preload
+                fetchPriority="high"
               />
             </div>
             <div className="about-bio">
