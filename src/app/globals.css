@@ -2070,6 +2070,54 @@ a.card {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.markdown-content .code-copy-icons {
+  display: inline-grid;
+}
+
+.markdown-content .code-copy-icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-4) ease, transform var(--duration-4) ease;
+}
+
+.markdown-content .code-copy-check,
+.markdown-content .code-copy[data-copied] .code-copy-icon:not(.code-copy-check) {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.markdown-content .code-copy[data-copied] .code-copy-check {
+  opacity: 1;
+  transform: none;
+}
+
+.markdown-content .code-copy[data-copied] .code-copy-icon {
+  transition-duration: var(--duration-2);
+  transition-timing-function: var(--ease-out);
+}
+
+.markdown-content .code-copy[data-keyboard] .code-copy-icon {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .markdown-content .code-copy {
+    transition: background-color var(--duration-2) ease, color var(--duration-2) ease, transform var(--duration-1) ease-out;
+  }
+
+  /* Space on a focused button also sets :active; keep the press to pointer clicks. */
+  .markdown-content .code-copy:active:not(:focus-visible) {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-content .code-copy:active:not(:focus-visible),
+  .markdown-content .code-copy .code-copy-check,
+  .markdown-content .code-copy[data-copied] .code-copy-icon {
+    transform: none;
+  }
+}
+
 /* Tables (GFM) */
 .markdown-content .table-wrapper {
   overflow-x: auto;
