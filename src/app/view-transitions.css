@@ -37,43 +37,43 @@ html:not(.theme-transition) .header {
 ::view-transition-old(.page),
 ::view-transition-old(.page-forward),
 ::view-transition-old(.page-back) {
-  animation: 120ms ease-out both vt-fade-out;
+  animation: var(--duration-2) var(--ease-out) both vt-fade-out;
 }
 
 ::view-transition-new(.page),
 ::view-transition-new(.page-forward),
 ::view-transition-new(.page-back) {
-  animation: 120ms ease-out both vt-fade-in;
+  animation: var(--duration-2) var(--ease-out) both vt-fade-in;
 }
 
 ::view-transition-old(.page-forward) {
   --vt-shift: -6px;
-  animation: 120ms ease-out both vt-fade-out, 120ms ease-out both vt-shift-out;
+  animation: var(--duration-2) var(--ease-out) both vt-fade-out, var(--duration-2) var(--ease-out) both vt-shift-out;
 }
 
 ::view-transition-new(.page-forward) {
   --vt-shift: 6px;
-  animation: 120ms ease-out both vt-fade-in, 120ms ease-out both vt-shift-in;
+  animation: var(--duration-2) var(--ease-out) both vt-fade-in, var(--duration-2) var(--ease-out) both vt-shift-in;
 }
 
 ::view-transition-old(.page-back) {
   --vt-shift: 6px;
-  animation: 120ms ease-out both vt-fade-out, 120ms ease-out both vt-shift-out;
+  animation: var(--duration-2) var(--ease-out) both vt-fade-out, var(--duration-2) var(--ease-out) both vt-shift-out;
 }
 
 ::view-transition-new(.page-back) {
   --vt-shift: -6px;
-  animation: 120ms ease-out both vt-fade-in, 120ms ease-out both vt-shift-in;
+  animation: var(--duration-2) var(--ease-out) both vt-fade-in, var(--duration-2) var(--ease-out) both vt-shift-in;
 }
 
 html.theme-transition::view-transition-old(root),
 html.theme-transition::view-transition-new(root) {
-  animation-duration: 180ms;
-  animation-timing-function: ease-out;
+  animation-duration: var(--duration-3);
+  animation-timing-function: var(--ease-out);
 }
 
 /* React starts these transitions itself and does not check the motion preference. Keep the
-   brief fade, which carries no movement, and drop the shifts and the morph. */
+   brief fade, which carries no movement, and drop the shifts. */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
@@ -81,12 +81,12 @@ html.theme-transition::view-transition-new(root) {
 
   ::view-transition-old(.page-forward),
   ::view-transition-old(.page-back) {
-    animation: 120ms ease-out both vt-fade-out;
+    animation: var(--duration-2) var(--ease-out) both vt-fade-out;
   }
 
   ::view-transition-new(.page-forward),
   ::view-transition-new(.page-back) {
-    animation: 120ms ease-out both vt-fade-in;
+    animation: var(--duration-2) var(--ease-out) both vt-fade-in;
   }
 }
 
