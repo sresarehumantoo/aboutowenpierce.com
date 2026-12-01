@@ -43,7 +43,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <PageTransition>
-      <article>
+      <article className="post">
         <BlogPostJsonLd
           title={post.title}
           description={post.excerpt}
@@ -74,6 +74,8 @@ export default async function PostPage({ params }: Props) {
             </p>
           </footer>
         )}
+
+        <div className="reading-progress" aria-hidden="true" />
       </article>
     </PageTransition>
   )

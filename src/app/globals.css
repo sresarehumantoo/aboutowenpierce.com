@@ -75,7 +75,7 @@ body {
   color: var(--color-text);
   line-height: 1.6;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
   padding-top: var(--header-height);
@@ -1147,17 +1147,6 @@ a.card {
 }
 
 /* Search Dropdown */
-@keyframes searchDropdownIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes searchResultIn {
   from {
     opacity: 0;
@@ -1182,8 +1171,27 @@ a.card {
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   z-index: 1000;
-  animation: searchDropdownIn var(--duration-3) var(--ease-out) both;
   transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  visibility: hidden;
+  pointer-events: none;
+  /* The transform outlasts the fade, so only the first few pixels of travel show on exit. */
+  transition:
+    opacity var(--duration-2) ease,
+    transform var(--duration-4) ease-in,
+    visibility 0s linear var(--duration-2);
+}
+
+.search-dropdown[data-open] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--duration-3) var(--ease-out),
+    transform var(--duration-3) var(--ease-out),
+    visibility 0s;
 }
 
 .search-loading,
@@ -1193,6 +1201,21 @@ a.card {
   color: var(--color-text-secondary);
   font-size: 0.9rem;
   animation: searchResultIn var(--duration-3) var(--ease-out) both;
+}
+
+/* Only shown before any result set exists; quick loads finish inside the delay. */
+.search-loading {
+  animation-delay: 200ms;
+}
+
+/* Previous results stay up, dimmed, while the next query runs. Filter rather than
+   opacity, since the entrance animations' fill would override opacity. */
+.search-dropdown > * {
+  transition: filter var(--duration-2) ease;
+}
+
+.search-dropdown[aria-busy="true"] > :not(.search-loading) {
+  filter: opacity(0.6);
 }
 
 .search-section {
@@ -1279,6 +1302,13 @@ a.card {
 
 :root[data-theme="dark"] .search-dropdown {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dropdown,
+  .search-dropdown[data-open] {
+    transform: none;
+  }
 }
 
 /* Footer links and social icons stop fitting on one row below ~900px */
@@ -2468,6 +2498,56 @@ a.card {
 
 .post-project a {
   font-weight: 600;
+}
+
+/* Reading progress: a pager-style [42%] readout. The header hides while scrolling
+   down, so it sits in the bottom-right corner, where less and vim show position. */
+@property --progress {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes reading-progress {
+  to { --progress: 100; }
+}
+
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  .post {
+    view-timeline: --post block;
+  }
+
+  .reading-progress {
+    display: block;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 50;
+    padding: 0.125rem 0.375rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    pointer-events: none;
+    animation: reading-progress linear both;
+    /* For an article taller than the viewport, contain runs from its top meeting the
+       viewport top to its end meeting the viewport bottom. */
+    animation-timeline: --post;
+    animation-range: contain;
+    counter-reset: progress var(--progress);
+  }
+
+  .reading-progress::after {
+    content: '[' counter(progress) '%]';
+  }
 }
 
 /* Project cards */

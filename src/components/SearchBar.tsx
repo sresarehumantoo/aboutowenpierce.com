@@ -40,6 +40,14 @@ export function SearchBar() {
     setIsExpanded(false)
   }
 
+  // The dropdown stays mounted so it can transition out, and every closing
+  // path clears query or results. It renders this snapshot instead, frozen
+  // while closed, so its content doesn't collapse mid-exit.
+  const [shown, setShown] = useState({ results, query, isLoading })
+  if (isOpen && (shown.results !== results || shown.query !== query || shown.isLoading !== isLoading)) {
+    setShown({ results, query, isLoading })
+  }
+
   // Queries shorter than 2 chars are cleared eagerly by handleQueryChange, so
   // this effect only runs the search and never sets state synchronously.
   // A stale result is dropped if the debounced query changes mid-flight.
@@ -165,8 +173,9 @@ export function SearchBar() {
     }
   }
 
-  const hasResults = results && (results.posts.length > 0 || results.projects.length > 0)
-  const showViewAll = results && (results.totalPosts > DROPDOWN_LIMIT || results.totalProjects > DROPDOWN_LIMIT)
+  const { results: shownResults, query: shownQuery, isLoading: shownLoading } = shown
+  const hasResults = shownResults && (shownResults.posts.length > 0 || shownResults.projects.length > 0)
+  const showViewAll = shownResults && (shownResults.totalPosts > DROPDOWN_LIMIT || shownResults.totalProjects > DROPDOWN_LIMIT)
 
   return (
     <div className={`search-container ${isExpanded ? 'expanded' : ''}`} ref={containerRef}>
@@ -207,75 +216,78 @@ export function SearchBar() {
       </div>
 
       {/* Dropdown results */}
-      {isOpen && (
-        <div className="search-dropdown">
-          {isLoading ? (
-            <div className="search-loading">Searching...</div>
-          ) : hasResults ? (
-            <>
-              {results.posts.length > 0 && (
-                <div className="search-section">
-                  <div className="search-section-header">
-                    <PenIcon size={14} />
-                    <span>Posts</span>
-                  </div>
-                  {results.posts.map((post) => (
-                    <Link
-                      key={post.slug}
-                      href={`/blog/${post.slug}`}
-                      className="search-result"
-                      onClick={handleResultClick}
-                    >
-                      <span className="search-result-title">{post.title}</span>
-                      {post.summary && (
-                        <span className="search-result-excerpt">
-                          {post.summary.slice(0, 80)}...
-                        </span>
-                      )}
-                    </Link>
-                  ))}
+      <div
+        className="search-dropdown"
+        data-open={isOpen || undefined}
+        inert={!isOpen}
+        aria-busy={shownLoading}
+      >
+        {hasResults ? (
+          <>
+            {shownResults.posts.length > 0 && (
+              <div className="search-section">
+                <div className="search-section-header">
+                  <PenIcon size={14} />
+                  <span>Posts</span>
                 </div>
-              )}
+                {shownResults.posts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="search-result"
+                    onClick={handleResultClick}
+                  >
+                    <span className="search-result-title">{post.title}</span>
+                    {post.summary && (
+                      <span className="search-result-excerpt">
+                        {post.summary.slice(0, 80)}...
+                      </span>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            )}
 
-              {results.projects.length > 0 && (
-                <div className="search-section">
-                  <div className="search-section-header">
-                    <FolderIcon size={14} />
-                    <span>Projects</span>
-                  </div>
-                  {results.projects.map((project) => (
-                    <Link
-                      key={project.slug}
-                      href={`/projects/${project.slug}`}
-                      className="search-result"
-                      onClick={handleResultClick}
-                    >
-                      <span className="search-result-title">{project.title}</span>
-                      {project.summary && (
-                        <span className="search-result-excerpt">
-                          {project.summary.slice(0, 80)}...
-                        </span>
-                      )}
-                    </Link>
-                  ))}
+            {shownResults.projects.length > 0 && (
+              <div className="search-section">
+                <div className="search-section-header">
+                  <FolderIcon size={14} />
+                  <span>Projects</span>
                 </div>
-              )}
+                {shownResults.projects.map((project) => (
+                  <Link
+                    key={project.slug}
+                    href={`/projects/${project.slug}`}
+                    className="search-result"
+                    onClick={handleResultClick}
+                  >
+                    <span className="search-result-title">{project.title}</span>
+                    {project.summary && (
+                      <span className="search-result-excerpt">
+                        {project.summary.slice(0, 80)}...
+                      </span>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            )}
 
-              {showViewAll && (
-                <Link
-                  href={`/search/?q=${encodeURIComponent(query)}`}
-                  className="search-view-all"
-                  onClick={handleResultClick}
-                >
-                  View all results
-                </Link>
-              )}
-            </>
-          ) : query.trim().length >= 2 ? (
-            <div className="search-no-results">No results found</div>
-          ) : null}
-        </div>
-      )}
+            {showViewAll && (
+              <Link
+                href={`/search/?q=${encodeURIComponent(shownQuery)}`}
+                className="search-view-all"
+                onClick={handleResultClick}
+              >
+                View all results
+              </Link>
+            )}
+          </>
+        ) : shownResults || (!shownLoading && shownQuery.trim().length >= 2) ? (
+          <div key="empty" className="search-no-results">No results found</div>
+        ) : shownLoading ? (
+          <div key="loading" className="search-loading">Searching...</div>
+        ) : null}
+      </div>
     </div>
   )
 }
