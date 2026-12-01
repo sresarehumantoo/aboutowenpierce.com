@@ -104,7 +104,7 @@ export function Markdown({ content }: MarkdownProps) {
     code({ children }) {
       return <code className="inline-code">{children}</code>
     },
-    a({ href, children, ...props }) {
+    a({ node: _node, href, children, ...props }) {
       // Sanitize href to prevent javascript: XSS
       const sanitizedHref = href && isSafeUrl(href) ? href : '#'
       const isExternal = sanitizedHref?.startsWith('http')
