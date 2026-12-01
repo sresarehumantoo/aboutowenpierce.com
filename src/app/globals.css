@@ -564,6 +564,29 @@ img {
   background: var(--color-bg-secondary);
 }
 
+.hero:has(.hero-media) {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero-media img {
+  object-fit: cover;
+}
+
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
 .hero h1 {
   font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   font-weight: 800;

@@ -2,14 +2,12 @@
 
 import Link from 'next/link'
 import { TypeWriter } from './TypeWriter'
+import { HeroImage } from './PageHero'
 
 export function HeroSection() {
   return (
-    <section className="hero" style={{
-      backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(/images/hero-coding.png)',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-    }}>
+    <section className="hero">
+      <HeroImage src="/images/hero-coding.png" />
       <div className="container">
         <h1 style={{ color: '#fff', minHeight: '1.2em' }}>
           <TypeWriter text="Owen Pierce" delay={120} />
