@@ -1876,6 +1876,38 @@ a.card {
   transition: none;
 }
 
+.markdown-content {
+  --target-flash: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Dark mode's accent is a neutral gray that barely shows at low alpha. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .markdown-content {
+    --target-flash: color-mix(in srgb, var(--color-focus) 14%, transparent);
+  }
+}
+
+:root[data-theme="dark"] .markdown-content {
+  --target-flash: color-mix(in srgb, var(--color-focus) 14%, transparent);
+}
+
+.markdown-content :is(h2, h3, h4, [data-footnote-ref], .footnotes li):target {
+  border-radius: 0.25rem;
+  animation: target-flash 1.8s ease-in;
+}
+
+@keyframes target-flash {
+  from {
+    background-color: var(--target-flash);
+    box-shadow: 0 0 0 0.3em var(--target-flash);
+  }
+
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.3em transparent;
+  }
+}
+
 .markdown-content p {
   margin-bottom: 1.4em;
 }
