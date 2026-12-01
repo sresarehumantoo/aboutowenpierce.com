@@ -1476,8 +1476,21 @@ a.card {
     color: var(--color-text-secondary);
     transition: color var(--duration-3) ease, background-color var(--duration-3) ease, box-shadow var(--duration-3) ease, padding var(--duration-4) var(--ease-in-out);
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     min-width: 36px;
+  }
+
+  .nav-mobile-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-3) ease;
   }
 
   .nav-mobile-item .logo-3d-container {
@@ -1503,10 +1516,13 @@ a.card {
   }
 
   .nav-mobile-item.active {
-    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
     color: #fff;
     padding: 0.5rem 0.75rem;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  }
+
+  .nav-mobile-item.active::before {
+    opacity: 1;
   }
 
   .nav-mobile-item.active .nav-mobile-label {
@@ -1532,14 +1548,19 @@ a.card {
 
   /* Dark mode mobile nav */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .nav-mobile-item.active {
+    :root:not([data-theme="light"]) .nav-mobile-item::before {
       background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    }
+    :root:not([data-theme="light"]) .nav-mobile-item.active {
       box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
     }
   }
 
-  :root[data-theme="dark"] .nav-mobile-item.active {
+  :root[data-theme="dark"] .nav-mobile-item::before {
     background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  }
+
+  :root[data-theme="dark"] .nav-mobile-item.active {
     box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
   }
 
