@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/site'
 import { PageHero } from '@/components/PageHero'
+import { PageTransition } from '@/components/PageTransition'
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
@@ -9,7 +10,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <>
+    <PageTransition>
       <PageHero
         title="Privacy Policy"
         subtitle="Last updated: November 25, 2026"
@@ -116,6 +117,6 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
-    </>
+    </PageTransition>
   )
 }
