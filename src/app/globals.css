@@ -1481,12 +1481,12 @@ a.card {
     min-width: 36px;
   }
 
+  /* No radius of its own: the item's overflow clip rounds it, and a second rounded edge would lighten the corners. */
   .nav-mobile-item::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: inherit;
     background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
     opacity: 0;
     pointer-events: none;
