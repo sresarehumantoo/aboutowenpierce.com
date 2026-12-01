@@ -703,11 +703,31 @@ a.card {
 .btn-primary {
   background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   color: white;
+  position: relative;
+  isolation: isolate;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-3) ease;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
   color: white;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::before {
+    opacity: 1;
+    transition-duration: var(--duration-2);
+  }
 }
 
 /* Dark mode primary button - purple gradient */
@@ -715,7 +735,7 @@ a.card {
   :root:not([data-theme="light"]) .btn-primary {
     background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
   }
-  :root:not([data-theme="light"]) .btn-primary:hover {
+  :root:not([data-theme="light"]) .btn-primary::before {
     background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
   }
 }
@@ -724,7 +744,7 @@ a.card {
   background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
 }
 
-:root[data-theme="dark"] .btn-primary:hover {
+:root[data-theme="dark"] .btn-primary::before {
   background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
 }
 
