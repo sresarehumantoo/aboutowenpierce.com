@@ -21,7 +21,7 @@ Personal infrastructure invites shortcuts: "it's just for me" becomes a router n
 
 - **Compute.** Proxmox hypervisors run the VMs. Terraform clones them from cloud-init templates, and Ansible roles configure them idempotently, from hardening and Docker to databases and application deploys. [Terraform and Ansible](/blog/terraform-ansible-the-infrastructure-as-code-power-couple/) covers how the two tools split the work.
 - **Network.** A VyOS router pair, one on each hypervisor, runs VRRP so the gateways survive losing a host, and the WAN follows the active router without anyone moving a cable. Networks are segmented by trust, and traffic from the less-trusted segments passes an inspection hop before it leaves.
-- **Secrets.** HashiCorp Vault holds every credential. Machines and agents read through a read-only identity whose short-lived token Vault Agent keeps fresh, and writes go through short-lived tokens minted per task. The lab's original tool for that was [vault-scope](/projects/vault-scope/), and its successor is [mintcondition](/projects/mintcondition/).
+- **Secrets.** HashiCorp Vault holds every credential. Machines and agents read through a read-only identity whose short-lived token Vault Agent keeps fresh, and writes go through short-lived tokens minted per task by [vault-scope](/projects/vault-scope/). Its public successor is [mintcondition](/projects/mintcondition/).
 - **Delivery.** Each piece lives in its own repository with GitLab CI running lint and secret scanning, and changes that touch real infrastructure wait behind a manual gate.
 
 ## Key design decisions

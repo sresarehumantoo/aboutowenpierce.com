@@ -4,12 +4,12 @@ description: "Short-lived, path-scoped HashiCorp Vault write tokens minted from 
 techStack: ["Python", "HashiCorp Vault", "Terraform", "MCP"]
 links: {}
 featured: false
-status: archived
+status: maintained
 privateSource: true
 completedAt: 2026-07-31
 featuredImage: /images/covers/vault-scope.png
 ---
-**Superseded by [mintcondition](/projects/mintcondition/).** vault-scope was the first version of this pattern, built for my own lab. mintcondition is its clean-room successor for Vault and OpenBao, and that is where the work continues. This page describes vault-scope as it was.
+**Succeeded by [mintcondition](/projects/mintcondition/).** vault-scope is the original version of this pattern and still runs my lab. mintcondition is the hand-written port for anyone's Vault or OpenBao, and new design work happens there.
 
 ## What it is
 
@@ -52,4 +52,4 @@ The roles come from one Terraform map, which is the single answer to "what can m
 
 ## Status
 
-Superseded by [mintcondition](/projects/mintcondition/). Unit tests stub Vault and need no network. A separate ACL matrix mints each scope through the normal path and asks Vault what that token could do on a list of paths, including protected paths inside a scope's own prefix, without performing a single real read or write.
+In daily use. Unit tests stub Vault and need no network. A separate ACL matrix mints each scope through the normal path and asks Vault what that token could do on a list of paths, including protected paths inside a scope's own prefix, without performing a single real read or write.
