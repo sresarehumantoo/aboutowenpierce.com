@@ -13,6 +13,7 @@
   "home-automation-on-a-network-that-cant-reach-the-internet": { "motif": "mesh", "palette": "mint" },
   "homelab-as-code": { "motif": "iac", "palette": "lagoon" },
   "htb-hosts": { "motif": "records", "palette": "blueprint" },
+  "mintcondition": { "motif": "mintfence", "palette": "forest" },
   "payload-cms-mcp-server": { "motif": "toolrack", "palette": "dusk" },
   "reaper": { "motif": "ast", "palette": "crimson" },
   "round-trip-tests-cant-catch-a-missing-integrity-check": { "motif": "terminal", "palette": "crimson" },

@@ -1003,6 +1003,51 @@ const motifs = {
     },
   },
 
+  mintfence: {
+    about: 'A read-only identity mints scoped, expiring tokens; a deny fence stops the one aimed at the crown jewels',
+    draw(rng, p) {
+      const out = []
+      const P = { x: 205, y: 315 }
+      out.push(`<g filter="url(#glow)"><rect x="${P.x - 80}" y="${P.y - 80}" width="160" height="160" rx="30" fill="${p.panel}" stroke="url(#sweep)" stroke-width="3"/></g>`)
+      out.push(`<path d="M${P.x - 48} ${P.y} Q${P.x} ${P.y - 44} ${P.x + 48} ${P.y} Q${P.x} ${P.y + 44} ${P.x - 48} ${P.y} Z" fill="none" stroke="${p.strong}" stroke-opacity="0.85" stroke-width="4" stroke-linejoin="round"/>`)
+      out.push(`<circle cx="${P.x}" cy="${P.y}" r="15" fill="${p.hi}" filter="url(#glow)"/>`)
+      out.push(`<rect x="${P.x - 34}" y="${P.y + 50}" width="68" height="8" rx="4" fill="${p.ink}" fill-opacity="0.45"/>`)
+      const cardX = 515
+      const rows = [160, 315, 470]
+      const circ = 2 * Math.PI * 22
+      for (const y of rows) {
+        out.push(`<path d="M${P.x + 90} ${P.y} C ${P.x + 170} ${P.y}, ${cardX - 190} ${y}, ${cardX - 108} ${y}" fill="none" stroke="url(#sweep)" stroke-width="2.4" stroke-linecap="round"/>`)
+        out.push(arrow(cardX - 107, y, 0, p.sweep[1]))
+        out.push(`<rect x="${cardX - 95}" y="${y - 46}" width="190" height="92" rx="14" fill="${p.panel}" stroke="url(#sweep)" stroke-width="2.2"/>`)
+        const rc = { x: cardX - 52, y }
+        const frac = rng.range(0.35, 0.85)
+        out.push(`<circle cx="${rc.x}" cy="${rc.y}" r="22" fill="none" stroke="${p.line}" stroke-width="5"/>`)
+        out.push(`<circle cx="${rc.x}" cy="${rc.y}" r="22" fill="none" stroke="${p.hi}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${n(circ * frac)} ${n(circ)}" transform="rotate(-90 ${rc.x} ${rc.y})"/>`)
+        out.push(`<rect x="${cardX - 14}" y="${y - 18}" width="${rng.int(58, 86)}" height="8" rx="4" fill="${p.hi}" fill-opacity="0.85"/>`)
+        out.push(`<rect x="${cardX - 14}" y="${y + 6}" width="${rng.int(36, 70)}" height="7" rx="3.5" fill="${p.ink}" fill-opacity="0.4"/>`)
+      }
+      const tx = 960
+      for (const y of [rows[0], rows[2]]) {
+        out.push(`<path d="M${cardX + 105} ${y} L${tx - 72} ${y}" stroke="url(#sweep)" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>`)
+        out.push(arrow(tx - 71, y, 0, p.sweep[2]))
+        out.push(`<path d="M${tx - 58} ${y - 34} h38 l10 12 h68 v58 h-116 z" fill="${p.raised}" stroke="url(#sweep)" stroke-width="2.2" stroke-linejoin="round"/>`)
+        out.push(`<rect x="${tx - 40}" y="${y - 2}" width="${rng.int(44, 72)}" height="7" rx="3.5" fill="${p.ink}" fill-opacity="0.45"/>`)
+      }
+      const j = { x: tx, y: rows[1] }
+      out.push(`<g filter="url(#glow)"><path d="M${j.x - 46} ${j.y - 14} L${j.x - 26} ${j.y - 38} H${j.x + 26} L${j.x + 46} ${j.y - 14} L${j.x} ${j.y + 42} Z" fill="url(#sweepFill)" fill-opacity="0.6" stroke="${p.hi}" stroke-width="2.4" stroke-linejoin="round"/></g>`)
+      out.push(`<path d="M${j.x - 46} ${j.y - 14} H${j.x + 46} M${j.x - 26} ${j.y - 38} L${j.x - 14} ${j.y - 14} L${j.x} ${j.y + 42} M${j.x + 26} ${j.y - 38} L${j.x + 14} ${j.y - 14} L${j.x} ${j.y + 42}" fill="none" stroke="${p.strong}" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>`)
+      const fx = 820
+      const posts = []
+      for (let k = 0; k < 5; k++) posts.push(`<rect x="${fx - 34 + k * 16}" y="${j.y - 70}" width="8" height="140" rx="4"/>`)
+      out.push(`<g fill="${p.alert}" fill-opacity="0.9">${posts.join('')}</g>`)
+      out.push(`<path d="M${fx - 44} ${j.y - 34} H${fx + 46} M${fx - 44} ${j.y + 34} H${fx + 46}" stroke="${p.alert}" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>`)
+      const stop = fx - 60
+      out.push(`<path d="M${cardX + 105} ${j.y} L${stop} ${j.y}" stroke="${p.alert}" stroke-opacity="0.9" stroke-width="2.6" stroke-dasharray="3 8" stroke-linecap="round"/>`)
+      out.push(`<path d="M${stop} ${j.y - 14} L${stop} ${j.y + 14}" stroke="${p.alert}" stroke-width="3.4" stroke-linecap="round" filter="url(#glow)"/>`)
+      return out.join('\n')
+    },
+  },
+
   symlinks: {
     about: 'One dotfiles repo linked out to three machines, with a dry-run ghost link and a rollback loop',
     draw(rng, p) {
