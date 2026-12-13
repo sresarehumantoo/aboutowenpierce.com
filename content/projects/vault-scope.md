@@ -4,11 +4,13 @@ description: "Short-lived, path-scoped HashiCorp Vault write tokens minted from 
 techStack: ["Python", "HashiCorp Vault", "Terraform", "MCP"]
 links: {}
 featured: false
-status: maintained
+status: archived
 privateSource: true
 completedAt: 2026-07-31
 featuredImage: /images/covers/vault-scope.png
 ---
+**Superseded by [mintcondition](/projects/mintcondition/).** vault-scope was the first version of this pattern, built for my own lab. mintcondition is its clean-room successor for Vault and OpenBao, and that is where the work continues. This page describes vault-scope as it was.
+
 ## What it is
 
 vault-scope mints short-lived HashiCorp Vault tokens that can write to one scope's secret prefixes and nothing else. The standing identity it mints from is read-only, so no long-lived write credential exists anywhere, for agents or for me. It's about 480 lines of standard-library Python with a CLI and a zero-dependency MCP server, so coding agents call it as a native tool.
@@ -50,4 +52,4 @@ The roles come from one Terraform map, which is the single answer to "what can m
 
 ## Status
 
-In daily use. Unit tests stub Vault and need no network. A separate ACL matrix mints each scope through the normal path and asks Vault what that token could do on a list of paths, including protected paths inside a scope's own prefix, without performing a single real read or write.
+Superseded by [mintcondition](/projects/mintcondition/). Unit tests stub Vault and need no network. A separate ACL matrix mints each scope through the normal path and asks Vault what that token could do on a list of paths, including protected paths inside a scope's own prefix, without performing a single real read or write.
