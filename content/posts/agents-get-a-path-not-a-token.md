@@ -130,3 +130,5 @@ The third was about restarts. `vault-scope doctor` is the first stop for any 403
 Agents route around friction the same way people do, so the `request` command matters as much as the deny policy. Handing back a file path instead of a secret is now how I do it anywhere an agent touches credentials. If a token leaks into a log anyway, it's dead within half an hour. And `capabilities-self` lets you assert on crown jewels without touching them.
 
 `vault-scope` lives in my private GitLab because it's tightly coupled to my Vault layout, but the pattern is small enough to rebuild in an afternoon: a read-only parent, token roles with pinned `allowed_policies`, a shared deny policy spelled out exactly, and a mint command that hands back a path.
+
+If you would rather not rebuild it, [mintcondition](/projects/mintcondition/) packages the same pattern as a Terraform module and Python client for Vault and OpenBao.
