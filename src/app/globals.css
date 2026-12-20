@@ -191,10 +191,13 @@ img {
 .logo-3d-container {
   --logo-size: 40px;
   /* One unit of the original Three.js scene: a 35deg FOV camera 6.5 units away frames 4.1 units. */
-  --u: calc(var(--logo-size) / 4.1);
+  --u: calc(var(--logo-size) * 2 / 4.1);
   position: relative;
-  width: var(--logo-size);
-  height: var(--logo-size);
+  /* Drawn at twice the size and scaled down: at 1x the browser rasterizes the tiny 3D faces into a blur. */
+  width: calc(var(--logo-size) * 2);
+  height: calc(var(--logo-size) * 2);
+  margin: calc(var(--logo-size) / -2);
+  scale: 0.5;
   perspective: calc(var(--u) * 6.5);
 }
 
@@ -1199,10 +1202,18 @@ a.card {
 }
 
 .about-facts a {
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   text-decoration: underline;
   text-decoration-color: var(--color-border);
   text-underline-offset: 3px;
+  transition: color var(--duration-3) ease, text-decoration-color var(--duration-3) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-facts a:hover {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* Results load client-side; reserving the viewport keeps the footer from jumping up and back. */
