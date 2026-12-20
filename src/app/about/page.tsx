@@ -50,9 +50,8 @@ export default function AboutPage() {
             <div className="about-bio">
               <p>
                 Hello, my name is Owen. I build security systems meant to be operated, increasingly by AI
-                agents as well as people. I&apos;m a security engineer at Ally Financial in Detroit, MI, on a
-                combined threat hunting, detection engineering, and automation engineering team, working on
-                detection and response automation in Python and Go.
+                agents as well as people. I&apos;m on a combined threat hunting, detection engineering, and
+                automation engineering team, working on detection and response automation in Python and Go.
               </p>
               <p>
                 I got here in four roles over 19 months: SRE running production AWS workloads with Terraform
@@ -65,6 +64,28 @@ export default function AboutPage() {
                 my skills sharp.
               </p>
             </div>
+            <dl className="about-facts">
+              <div>
+                <dt>Role</dt>
+                <dd>Security Engineer</dd>
+              </div>
+              <div>
+                <dt>Company</dt>
+                <dd>Ally Financial</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>Detroit, MI</dd>
+              </div>
+              <div>
+                <dt>Elsewhere</dt>
+                <dd>
+                  <a href="https://github.com/SREsAreHumanToo" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  {' · '}
+                  <a href="https://www.linkedin.com/in/prodguardian/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </dd>
+              </div>
+            </dl>
           </div>
 
           <div style={{ marginBottom: '3rem' }}>
