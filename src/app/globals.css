@@ -1202,10 +1202,18 @@ a.card {
 }
 
 .about-facts a {
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   text-decoration: underline;
   text-decoration-color: var(--color-border);
   text-underline-offset: 3px;
+  transition: color var(--duration-3) ease, text-decoration-color var(--duration-3) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-facts a:hover {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* Results load client-side; reserving the viewport keeps the footer from jumping up and back. */
