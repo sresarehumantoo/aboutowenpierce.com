@@ -2539,6 +2539,50 @@ a.card {
   justify-content: center;
 }
 
+.project-article {
+  position: relative;
+}
+
+.github-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 80px;
+  height: 80px;
+}
+
+.github-corner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-text);
+  color: var(--color-bg);
+}
+
+.github-corner .octo-arm {
+  transform-origin: 130px 106px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .github-corner:hover .octo-arm {
+    animation: octocat-wave 560ms ease-in-out;
+  }
+}
+
+@keyframes octocat-wave {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-25deg); }
+  40%, 80% { transform: rotate(10deg); }
+}
+
+@media (max-width: 600px) {
+  .github-corner {
+    width: 64px;
+    height: 64px;
+  }
+}
+
 .project-demo {
   margin: 2rem 0 2.5rem;
 }

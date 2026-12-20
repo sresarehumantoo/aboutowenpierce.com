@@ -6,6 +6,7 @@ import { formatDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/site'
 import { Markdown } from '@/components/Markdown'
 import { CoverImage } from '@/components/CoverImage'
+import { GitHubCorner } from '@/components/GitHubCorner'
 
 export const dynamicParams = false
 
@@ -46,7 +47,8 @@ export default async function ProjectPage({ params }: Props) {
   const [intro, rest] = project.demo ? splitAfterIntro(project.content) : [project.content, '']
 
   return (
-    <article>
+    <article className="project-article">
+      {project.links.github && <GitHubCorner href={project.links.github} />}
       <header className="post-header project-header container">
         <h1 className="post-title">{project.title}</h1>
         <p className="project-lede">{project.description}</p>
@@ -57,13 +59,8 @@ export default async function ProjectPage({ params }: Props) {
             {project.privateSource && <span>Source: private</span>}
           </p>
         )}
-        {(project.links.github || project.links.live || project.links.other) && (
+        {(project.links.live || project.links.other) && (
           <div className="project-actions">
-            {project.links.github && (
-              <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                View on GitHub
-              </a>
-            )}
             {project.links.live && (
               <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                 View Live
