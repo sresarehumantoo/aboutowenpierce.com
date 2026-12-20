@@ -188,15 +188,46 @@ img {
   height: 100%;
 }
 
-.logo-3d-container {
+.logo-mark {
   --logo-size: 40px;
+  position: relative;
+  flex: none;
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
+.logo-still {
+  position: absolute;
+  inset: 0;
+  background: image-set(url('/logo/logo-light-1x.png') 1x, url('/logo/logo-light-2x.png') 2x, url('/logo/logo-light-3x.png') 3x)
+    center / 100% 100% no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-still {
+    background-image: image-set(url('/logo/logo-dark-1x.png') 1x, url('/logo/logo-dark-2x.png') 2x, url('/logo/logo-dark-3x.png') 3x);
+  }
+}
+
+:root[data-theme="dark"] .logo-still {
+  background-image: image-set(url('/logo/logo-dark-1x.png') 1x, url('/logo/logo-dark-2x.png') 2x, url('/logo/logo-dark-3x.png') 3x);
+}
+
+.logo-mark:not([data-moving]) .logo-3d-container,
+.logo-mark[data-moving] .logo-still {
+  visibility: hidden;
+}
+
+.logo-3d-container {
   /* One unit of the original Three.js scene: a 35deg FOV camera 6.5 units away frames 4.1 units. */
   --u: calc(var(--logo-size) * 2 / 4.1);
-  position: relative;
-  /* Drawn at twice the size and scaled down: at 1x the browser rasterizes the tiny 3D faces into a blur. */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Drawn at twice the size and scaled down, which smooths the moving cube in Chromium. */
   width: calc(var(--logo-size) * 2);
   height: calc(var(--logo-size) * 2);
-  margin: calc(var(--logo-size) / -2);
+  translate: -50% -50%;
   scale: 0.5;
   perspective: calc(var(--u) * 6.5);
 }
@@ -306,7 +337,7 @@ img {
   gap: 0.4rem;
 }
 
-.nav .nav-logo .logo-3d-container {
+.nav .nav-logo .logo-mark {
   --logo-size: 36px;
 }
 
@@ -1489,7 +1520,7 @@ a.card {
     padding: 0.2rem;
   }
 
-  .nav .nav-logo .logo-3d-container {
+  .nav .nav-logo .logo-mark {
     --logo-size: 32px;
   }
 
@@ -1567,7 +1598,7 @@ a.card {
     transition: opacity var(--duration-3) ease;
   }
 
-  .nav-mobile-item .logo-3d-container {
+  .nav-mobile-item .logo-mark {
     --logo-size: 24px;
   }
 
