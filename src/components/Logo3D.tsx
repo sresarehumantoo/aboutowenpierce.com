@@ -26,11 +26,21 @@ interface Logo3DProps {
   onSpinComplete: () => void
 }
 
+// The cube is only drawn while it moves. At rest a pre-rendered image of the same pose shows
+// instead, because browsers alias or blur the tiny 3D faces on 1x screens.
+function setMoving(mark: HTMLElement | null, moving: boolean) {
+  if (!mark) return
+  if (moving) mark.dataset.moving = ''
+  else delete mark.dataset.moving
+}
+
 export function Logo3D({ isSpinning, onSpinComplete }: Logo3DProps) {
+  const markRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const cubeRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const mark = markRef.current
     const container = containerRef.current
     // The desktop and mobile navs each render a logo; only the visible one plays.
     if (!container || container.getClientRects().length === 0) return
@@ -48,6 +58,7 @@ export function Logo3D({ isSpinning, onSpinComplete }: Logo3DProps) {
         sessionStorage.setItem(ASSEMBLED_KEY, '1')
       } catch {}
       const blocks = container.querySelectorAll<HTMLElement>('.logo-block')
+      setMoving(mark, true)
       animations = Array.from(blocks, (block, i) => {
         const [x, y, z] = BLOCKS[i]
         const apart = `${x * gap}px ${-y * gap}px ${z * gap}px`
@@ -62,10 +73,15 @@ export function Logo3D({ isSpinning, onSpinComplete }: Logo3DProps) {
           { duration: 640, delay: (1 - y) * 30 },
         )
       })
+      Promise.all(animations.map((a) => a.finished)).then(
+        () => setMoving(mark, false),
+        () => {},
+      )
     }, 650)
     return () => {
       clearTimeout(timer)
       animations.forEach((a) => a.cancel())
+      setMoving(mark, false)
     }
   }, [])
 
@@ -76,28 +92,39 @@ export function Logo3D({ isSpinning, onSpinComplete }: Logo3DProps) {
       onSpinComplete()
       return
     }
+    const mark = markRef.current
+    setMoving(mark, true)
     const spin = cube.animate([{ transform: REST }, { transform: SPUN }], {
       duration: 1000,
       easing: 'cubic-bezier(0.33, 1, 0.67, 1)',
     })
-    spin.finished.then(onSpinComplete, () => {})
-    return () => spin.cancel()
+    spin.finished.then(() => {
+      setMoving(mark, false)
+      onSpinComplete()
+    }, () => {})
+    return () => {
+      spin.cancel()
+      setMoving(mark, false)
+    }
   }, [isSpinning, onSpinComplete])
 
   return (
-    <div className="logo-3d-container" aria-hidden="true" ref={containerRef}>
-      <div className="logo-cube" ref={cubeRef}>
-        {BLOCKS.map(([x, y, z, tone], i) => (
-          <div
-            key={i}
-            className={`logo-block logo-tone-${tone}`}
-            style={{ '--x': x, '--y': y, '--z': z } as CSSProperties}
-          >
-            {FACES.map((face) => (
-              <span key={face} className={`logo-face logo-face-${face}`} />
-            ))}
-          </div>
-        ))}
+    <div className="logo-mark" aria-hidden="true" ref={markRef}>
+      <span className="logo-still" />
+      <div className="logo-3d-container" ref={containerRef}>
+        <div className="logo-cube" ref={cubeRef}>
+          {BLOCKS.map(([x, y, z, tone], i) => (
+            <div
+              key={i}
+              className={`logo-block logo-tone-${tone}`}
+              style={{ '--x': x, '--y': y, '--z': z } as CSSProperties}
+            >
+              {FACES.map((face) => (
+                <span key={face} className={`logo-face logo-face-${face}`} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )
