@@ -6,7 +6,8 @@ links: {"github": "https://github.com/sresarehumantoo/bypass-clm"}
 featured: false
 status: active
 completedAt: 2026-11-16
-draft: true
+featuredImage: /images/covers/bypass-clm.png
+draft: false
 ---
 ## What it is
 
