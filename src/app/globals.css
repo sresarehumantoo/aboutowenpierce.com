@@ -191,10 +191,13 @@ img {
 .logo-3d-container {
   --logo-size: 40px;
   /* One unit of the original Three.js scene: a 35deg FOV camera 6.5 units away frames 4.1 units. */
-  --u: calc(var(--logo-size) / 4.1);
+  --u: calc(var(--logo-size) * 2 / 4.1);
   position: relative;
-  width: var(--logo-size);
-  height: var(--logo-size);
+  /* Drawn at twice the size and scaled down: at 1x the browser rasterizes the tiny 3D faces into a blur. */
+  width: calc(var(--logo-size) * 2);
+  height: calc(var(--logo-size) * 2);
+  margin: calc(var(--logo-size) / -2);
+  scale: 0.5;
   perspective: calc(var(--u) * 6.5);
 }
 
