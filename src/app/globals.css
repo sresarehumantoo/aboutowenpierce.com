@@ -1134,18 +1134,20 @@ a.card {
 
 /* About Page */
 .about-intro {
-  display: flex;
-  gap: 2rem;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 2rem;
+  row-gap: 1.5rem;
   margin-bottom: 3rem;
 }
 
+/* The photo absorbs whatever height the facts leave, so both columns end on the bio's last line. */
 .about-image-wrapper {
   position: relative;
-  flex-shrink: 0;
-  align-self: flex-start;
-  width: 280px;
-  aspect-ratio: 3 / 4;
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 240px;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -1158,21 +1160,49 @@ a.card {
 }
 
 .about-bio {
-  flex: 1;
-  min-width: 280px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
 }
 
 .about-bio p {
   font-size: 1.1rem;
   line-height: 1.8;
   margin-bottom: 1rem;
+  text-wrap: pretty;
 }
 
 .about-bio p:last-child {
   margin-bottom: 0;
+}
+
+.about-facts {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.about-facts dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.about-facts dd {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.about-facts a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
 }
 
 /* Results load client-side; reserving the viewport keeps the footer from jumping up and back. */
@@ -1764,22 +1794,53 @@ a.card {
     grid-template-columns: 1fr;
   }
 
-  /* About page - full horizontal image on mobile */
+  /* About page: photo, bio, then the facts as pills with visually hidden labels */
   .about-intro {
-    flex-direction: column;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .about-image-wrapper,
+  .about-bio,
+  .about-facts {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .about-image-wrapper {
     width: 100%;
     max-width: 320px;
-    height: auto;
+    min-height: 0;
     aspect-ratio: 3 / 4;
     margin-inline: auto;
   }
 
-  .about-bio {
-    min-width: unset;
+  .about-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .about-facts > div {
+    background: var(--color-bg-secondary);
+    border-radius: 9999px;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .about-facts dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .about-facts dd {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
   }
 
   .about-bio p {
