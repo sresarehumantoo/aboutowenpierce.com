@@ -33,15 +33,15 @@ Most terminal pickers for Go are components you wire into your own Bubble Tea up
 
 ## Architecture
 
-rummage follows the **Elm Architecture** (Model-Update-View) via the Bubble Tea TUI framework, so all state transitions go through one update function, which keeps the system predictable and testable.
+rummage follows the **Elm Architecture** (Model-Update-View), but since v0.6.0 the picker's logic doesn't depend on Bubble Tea at all. It lives in an internal core package, and a thin Bubble Tea v2 adapter sits on top:
 
-The architecture breaks down into layers:
+- **Public API** (`finder.go`): four entry points, `PickFile`, `PickFolder`, `PickAny` and `PickMultiple`, plus `New` and `NewModel` for embedding as a Bubble Tea sub-model
+- **Core state machine** (`internal/core`): applies user events (move, open, search, select, create, delete, resize) to the picker state and returns the I/O to perform as data, so it is testable without a terminal and does no I/O itself
+- **Render data** (`internal/core`): the core describes each screen as a plain frame of rows, breadcrumb, status and preview; untrusted text can only enter it in sanitized form, so the sanitizing rule is enforced by the type system
+- **Adapter** (`model.go`, `view.go`): maps keypresses and paste events to core events, runs the core's I/O as async Bubble Tea commands, and styles the frame with Lip Gloss
+- **Filesystem** (`filesystem.go`): OS operations behind a pluggable backend, so the picker can browse any `io/fs.FS`, such as an `embed.FS`, or a custom filesystem
 
-- **Public API** (`finder.go`): four entry points, `PickFile`, `PickFolder`, `PickAny` and `PickMultiple`, plus `New` for embedding
-- **Model** (`model.go`): all application state, including current directory, cursor position, selections, search query and input mode
-- **Update** (`model.go`): the state transition function that handles keyboard events and async messages
-- **View** (`view.go`): the rendering function that produces terminal output via Lip Gloss styles
-- **Filesystem** (`filesystem.go`): OS operations isolated behind async Bubble Tea commands, with a pluggable backend so the picker can browse any `io/fs.FS`, such as an `embed.FS`
+A lint rule keeps Charm imports out of the core, so a different frontend could reuse it later.
 
 Directory reads and previews are async, so the UI never blocks waiting for slow filesystems or network mounts.
 
@@ -133,4 +133,4 @@ Every keybinding is customizable via `WithKeyMap()`, and every visual element is
 
 ## Status
 
-Maintained. The latest release is v0.5.0 (December 2026), which moves to Charm v2 (Bubble Tea, Bubbles and Lip Gloss), loads previews asynchronously and supports bracketed paste. It changes the embedding API, so embedders should read the release notes; the `Pick*` functions are unchanged. It requires Go 1.26. The [changelog](https://github.com/rummage-dev/rummage/blob/main/CHANGELOG.md) covers the full history from the first go-finder release.
+Maintained. The latest release is v0.6.0 (December 2026), which moves the picker's logic into a Charm-free core with no API change. v0.5.0 before it moved to Charm v2 (Bubble Tea, Bubbles and Lip Gloss), loads previews asynchronously and supports bracketed paste; it changed the embedding API, so embedders upgrading from v0.4 should read its release notes. The `Pick*` functions are unchanged throughout. It requires Go 1.26. The [changelog](https://github.com/rummage-dev/rummage/blob/main/CHANGELOG.md) covers the full history from the first go-finder release.
