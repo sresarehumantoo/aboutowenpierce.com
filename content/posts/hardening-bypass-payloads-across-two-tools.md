@@ -4,7 +4,8 @@ excerpt: "Recent work on bypass-clm and wsmancer converged on the same problem: 
 publishedAt: 2026-12-20
 categories: ["Security", "Offensive Tooling"]
 project: wsmancer
-draft: true
+featuredImage: /images/covers/hardening-bypass-payloads-across-two-tools.png
+draft: false
 ---
 
 A CLM bypass that works in your lab gets flagged in production because the payload itself is what Defender sees. The patch bytes, the function names, the string literals that locate the target: all of it is signature fodder if it ships in recognizable form. I ran into this from two directions at once.
