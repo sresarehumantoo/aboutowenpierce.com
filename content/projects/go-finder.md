@@ -10,7 +10,7 @@ completedAt: 2026-03-22
 featuredImage: /images/covers/go-finder.png
 draft: false
 ---
-A cross-platform, terminal-based file and folder picker library for Go. Built on [Bubble Tea](https://github.com/charmbracelet/bubbletea) and [Lip Gloss](https://github.com/charmbracelet/lipgloss), rummage provides interactive file selection without native OS dialogs, CGO bindings, or external tools.
+A cross-platform, terminal-based file and folder picker library for Go. Built on [Bubble Tea](https://github.com/charmbracelet/bubbletea) and [Lip Gloss](https://github.com/charmbracelet/lipgloss) v2, rummage provides interactive file selection without native OS dialogs, CGO bindings, or external tools.
 
 It started in March 2026 as **go-finder** under [my GitHub account](https://github.com/sresarehumantoo/go-finder). In May 2026, with v0.3.0, it was renamed to rummage and moved to its own [rummage-dev organization](https://github.com/rummage-dev/rummage). The package name is still `finder`, so the API didn't change, only the import path; the old repository URL redirects to the new one.
 
@@ -29,7 +29,7 @@ That makes it a good fit for:
 - **Cross-compiled binaries**: no CGO means `GOOS=linux GOARCH=arm64 go build` just works
 - **WSL environments**: includes path conversion utilities between Windows and WSL paths
 
-Most terminal pickers for Go are components you wire into your own Bubble Tea update and view loop. rummage is a single call that returns the selected path, and it can still be embedded as a Bubble Tea sub-model when you want full control.
+Most terminal pickers for Go are components you wire into your own Bubble Tea update and view loop. rummage is a single call that returns the selected path, and it can still be embedded as a Bubble Tea sub-model, in the same `Update`/`View` shape as the Bubbles components, when you want full control.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ The architecture breaks down into layers:
 - **View** (`view.go`): the rendering function that produces terminal output via Lip Gloss styles
 - **Filesystem** (`filesystem.go`): OS operations isolated behind async Bubble Tea commands, with a pluggable backend so the picker can browse any `io/fs.FS`, such as an `embed.FS`
 
-Directory reads are async, so the UI never blocks waiting for slow filesystems or network mounts.
+Directory reads and previews are async, so the UI never blocks waiting for slow filesystems or network mounts.
 
 ## State Machine
 
@@ -125,12 +125,12 @@ Every keybinding is customizable via `WithKeyMap()`, and every visual element is
 ## Design Decisions
 
 - **TUI over native dialogs**: portability wins. The library works in any environment with a terminal: SSH, Docker, CI runners, Git Bash, WSL
-- **Async directory reads**: Bubble Tea commands handle filesystem I/O off the main thread, keeping the UI responsive even on slow mounts
+- **Async I/O**: Bubble Tea commands handle directory reads and preview loading off the main thread, keeping the UI responsive even on slow mounts; a preview that arrives after the cursor has moved on is discarded
 - **Cursor memory**: when navigating back from a subdirectory, the cursor returns to that directory's position in the parent listing
-- **Smart truncation**: directory paths truncate from the left (`…/deeply/nested/path`), filenames truncate from the right (`very-long-file…`), and both count display width rather than bytes, so a multibyte name is never cut mid-character
+- **Smart truncation**: directory paths truncate from the left (`…/deeply/nested/path`), filenames truncate from the right (`very-long-file…`), and both measure display width by grapheme cluster, so a name with CJK characters, accents or emoji is never cut mid-character
 - **Vim-first navigation**: `h/j/k/l`, `g/G`, `ctrl+u/d`, with full arrow key support as a fallback
-- **Filenames are untrusted input**: names, previewed file contents and error messages (which embed paths) are stripped of control characters before rendering, so a crafted filename can't send escape sequences to your terminal to rewrite the window title, spoof the UI or write to the clipboard
+- **Filenames are untrusted input**: names, previewed file contents and error messages (which embed paths) are stripped of control characters before rendering, so a crafted filename can't send escape sequences to your terminal to rewrite the window title, spoof the UI or write to the clipboard. The same sanitizer is exported as `SanitizeText` for callers that print paths or render their own previews
 
 ## Status
 
-Maintained. The latest release is v0.3.2 (September 2026), a security and maintenance release; the [changelog](https://github.com/rummage-dev/rummage/blob/main/CHANGELOG.md) covers the full history from the first go-finder release.
+Maintained. The latest release is v0.5.0 (December 2026), which moves to Charm v2 (Bubble Tea, Bubbles and Lip Gloss), loads previews asynchronously and supports bracketed paste. It changes the embedding API, so embedders should read the release notes; the `Pick*` functions are unchanged. It requires Go 1.26. The [changelog](https://github.com/rummage-dev/rummage/blob/main/CHANGELOG.md) covers the full history from the first go-finder release.
