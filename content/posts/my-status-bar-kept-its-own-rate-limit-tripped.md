@@ -1,6 +1,6 @@
 ---
 title: "My Status Bar Kept Its Own Rate Limit Tripped"
-excerpt: "I put my Claude usage in the tmux status bar, and when the API answered with a 429, the bar kept itself rate limited. The fixes all came down to one thing: a status bar command starts from scratch on every redraw, so whatever it has to remember needs to be on disk."
+excerpt: "I put my Claude usage in the tmux status bar, and when the API answered with a 429, the bar kept itself rate limited. Most of the fixes came down to one thing: a status bar command starts from scratch on every redraw, so whatever it has to remember needs to be on disk."
 publishedAt: 2026-12-30
 categories: ["Go", "Reliability", "Claude Code"]
 project: claude-usage
@@ -15,7 +15,7 @@ The first version had a cache, and while the API was answering, that was enough.
 
 tmux gets the segment by running a command and showing what it prints, again on every redraw. Mine redraws every five seconds. The first release, v0.1.0, saved each response to a file and reused it for 60 seconds, so with one client a working API saw about one request a minute.
 
-A failed request saved nothing. The cached response stayed as old as it was, so the next redraw found it out of date and tried again five seconds later. As long as the API kept answering 429, I sent it 12 requests a minute instead of one. The tool was at its most aggressive exactly when it had been told to slow down.
+A failed request saved nothing. The cached response stayed as old as it was, so the next redraw found it out of date and tried again five seconds later. As long as the API kept answering 429, each client sent it 12 requests a minute instead of one. The tool was at its most aggressive exactly when it had been told to slow down.
 
 A long-running program could keep the time of the next attempt in a variable. A status bar command has no such variable. Every redraw is a new process that knows nothing about the one before it, except what that one left on disk.
 
@@ -23,9 +23,9 @@ So v0.1.1, released the same day, writes failures down as well. A small file nex
 
 ## One command, several processes
 
-That helped, but the `?` was still there almost all the time. The reason is that tmux runs a status command once per attached client, not once per server. I checked this again on tmux 3.6 while writing this post: with three clients attached, the command ran three times on every redraw, within about 35 milliseconds.
+That helped, but the `?` was still there almost all the time. Part of the reason is that tmux runs a status command once per attached client, not once per server. With three clients attached to a tmux 3.6 server, the command runs three times per redraw interval. Each client has its own redraw timer, but the timers can line up, for example after a config reload that sets `status-interval`, and then all three run within a few milliseconds.
 
-With several terminals attached to the same tmux server, every expired cache meant several requests at the same moment. When those failed, the clients all waited the same 60 seconds and then went again together.
+With several terminals attached to the same tmux server and redrawing together, an expired cache meant several requests in the same second. When those failed, the clients all waited the same 60 seconds and then went again together.
 
 v0.2.0 changed three things:
 
@@ -50,7 +50,7 @@ if err == nil {
 
 ## What that did to the request count
 
-To put numbers on it, I ran the fetch code of each release against a fake API that always answers 429 without a `Retry-After`. This is a simulation of one hour on a fake clock, with a redraw every five seconds and each release's default cache lifetime, not a measurement of the real API. The v0.1.1 count is 56 and not 60 because a retry has to wait for the next redraw. Requests per hour:
+To put numbers on it, the fetch code of each release was run against a fake API that always answers 429 without a `Retry-After`. This is a simulation of one hour on a fake clock, with a redraw every five seconds, all clients redrawing at the same moment, and each release's default cache lifetime. It's not a measurement of the real API. The v0.1.1 count is 56 and not 60 because a retry has to wait for the next redraw. With clients that redraw at different moments, v0.1.1 does better than 168, because the first failure on record holds the others back. Requests per hour:
 
 | Release | 1 client | 3 clients |
 | --- | --- | --- |
@@ -86,10 +86,10 @@ A 429 is the server asking for fewer requests. A connection that never got throu
 
 The same release fixed a smaller case of trusting the cache too long. When a limit reset, its old percentage no longer meant anything, so the segment showed `5h ?` until the cache expired. Now a reset counts as a reason to fetch.
 
-## What I took away
+## Takeaways
 
 - **Cache failures, not just answers.** If only success is remembered, a failing API gets more traffic than a working one.
-- **Count processes, not commands.** One line in `tmux.conf` was several callers, all on the same schedule.
+- **Count processes, not commands.** One line in `tmux.conf` was several callers, often at the same moment.
 - **If you can't record the result, don't make the call.** A limit that depends on a file has to do something sensible without the file.
 - **Ask why it failed before deciding how long to wait.** "Slow down" and "no answer" need different waits.
 
