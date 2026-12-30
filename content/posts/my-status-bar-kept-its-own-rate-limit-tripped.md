@@ -15,7 +15,7 @@ The first version had a cache, and while the API was answering, that was enough.
 
 tmux gets the segment by running a command and showing what it prints, again on every redraw. Mine redraws every five seconds. The first release, v0.1.0, saved each response to a file and reused it for 60 seconds, so with one client a working API saw about one request a minute.
 
-A failed request saved nothing. The cached response stayed as old as it was, so the next redraw found it out of date and tried again five seconds later. As long as the API kept answering 429, each client sent it 12 requests a minute instead of one. The tool was at its most aggressive exactly when it had been told to slow down.
+A failed request saved nothing. The cached response stayed as old as it was, so the next redraw found it out of date and tried again five seconds later. As long as the API kept answering 429, one client sent it 12 requests a minute instead of one. The tool was at its most aggressive exactly when it had been told to slow down.
 
 A long-running program could keep the time of the next attempt in a variable. A status bar command has no such variable. Every redraw is a new process that knows nothing about the one before it, except what that one left on disk.
 
