@@ -1403,6 +1403,80 @@ const motifs = {
       return out.join('\n')
     },
   },
+
+  usagebars: {
+    about: 'A terminal with three usage bars, each marked with how much of its window has passed, repeated small in a status bar',
+    draw(rng, p) {
+      const out = []
+      const w = { x: 250, y: 110, w: 700, h: 400 }
+      out.push(`<g filter="url(#glow)"><rect x="${w.x}" y="${w.y}" width="${w.w}" height="${w.h}" rx="18" fill="${p.well}" stroke="url(#sweep)" stroke-width="2.6"/></g>`)
+      out.push(`<path d="M${w.x} ${w.y + 42} H${w.x + w.w}" stroke="${p.line}" stroke-width="1.5"/>`)
+      ;[0.35, 0.55, 0.75].forEach((o, i) => out.push(`<circle cx="${w.x + 26 + i * 20}" cy="${w.y + 21}" r="6" fill="${p.ink}" fill-opacity="${o}"/>`))
+      out.push(prompt(p, w.x + 46, w.y + 76, p.hi, 0.9) + `<rect x="${w.x + 74}" y="${w.y + 72}" width="120" height="8" rx="4" fill="${p.strong}" fill-opacity="0.85"/>`)
+      const bx = w.x + 150
+      const bw = 400
+      const rows = [
+        { used: 0.78, passed: 0.4, label: 84, hot: true },
+        { used: 0.36, passed: 0.58, label: 64 },
+        { used: 0.16, passed: 0.58, label: 92 },
+      ]
+      rows.forEach((r, i) => {
+        const y = w.y + 118 + i * 66
+        const tick = n(bx + bw * r.passed)
+        out.push(`<rect x="${w.x + 34}" y="${y + 13}" width="${r.label}" height="8" rx="4" fill="${p.ink}" fill-opacity="0.5"/>`)
+        out.push(`<rect x="${bx}" y="${y}" width="${bw}" height="34" rx="6" fill="${p.raised}"/>`)
+        out.push(`<rect x="${bx}" y="${y}" width="${n(bw * r.used)}" height="34" rx="6" fill="${r.hot ? p.alert : 'url(#sweepFill)'}" fill-opacity="${r.hot ? 0.85 : 0.9}"/>`)
+        out.push(`<path d="M${tick} ${y - 8} V${y + 42}" stroke="${p.strong}" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>`)
+        out.push(`<rect x="${bx + bw + 28}" y="${y + 13}" width="${rng.int(56, 88)}" height="8" rx="4" fill="${r.hot ? p.alert : p.ink}" fill-opacity="${r.hot ? 0.9 : 0.5}"/>`)
+      })
+      const sy = w.y + w.h - 52
+      out.push(`<path d="M${w.x + 1.3} ${sy} H${w.x + w.w - 1.3} V${w.y + w.h - 18} a16.7 16.7 0 0 1 -16.7 16.7 H${w.x + 18} a16.7 16.7 0 0 1 -16.7 -16.7 Z" fill="${p.tint}" fill-opacity="0.28"/>`)
+      out.push(`<rect x="${w.x + 34}" y="${sy + 22}" width="96" height="8" rx="4" fill="${p.ink}" fill-opacity="0.45"/>`)
+      let x = w.x + w.w - 250
+      for (const [len, fill] of [[26, p.ink], [46, p.alert], [54, p.ink], [26, p.ink], [40, p.hi]]) {
+        out.push(`<rect x="${x}" y="${sy + 21}" width="${len}" height="10" rx="5" fill="${fill}" fill-opacity="${fill === p.ink ? 0.5 : 1}"/>`)
+        x += len + 9
+      }
+      return out.join('\n')
+    },
+  },
+
+  retrywait: {
+    about: 'Three clients hammering an API on every tick, then one shared retry whose wait keeps doubling',
+    draw(rng, p) {
+      const out = []
+      const x0 = 190
+      const xl = 560
+      const xr = 1040
+      const ys = [170, 230, 290]
+      ys.forEach((y) => {
+        out.push(`<rect x="${x0 - 70}" y="${y - 20}" width="52" height="40" rx="8" fill="${p.panel}" stroke="url(#sweep)" stroke-width="2"/>` + prompt(p, x0 - 46, y, p.ink, 0.6))
+        out.push(`<path d="M${x0} ${y} H${xl - 40}" stroke="${p.line}" stroke-width="1.6"/>`)
+        for (let x = x0 + 10; x <= xl - 50; x += 18) out.push(`<rect x="${x - 3}" y="${y - 14}" width="6" height="28" rx="3" fill="${p.alert}" fill-opacity="${n(rng.range(0.6, 1))}"/>`)
+      })
+      ys.forEach((y) => out.push(`<path d="M${xl - 34} ${y} C ${xl + 10} ${y}, ${xl - 20} 400, ${xl + 28} 420" fill="none" stroke="url(#sweep)" stroke-opacity="0.7" stroke-width="2.2"/>`))
+      const lk = { x: xl + 62, y: 420 }
+      out.push(`<path d="M${lk.x - 17} ${lk.y - 18} V${lk.y - 36} A 17 17 0 0 1 ${lk.x + 17} ${lk.y - 36} V${lk.y - 18}" fill="none" stroke="${p.hi}" stroke-width="5"/>`)
+      out.push(`<g filter="url(#glow)"><rect x="${lk.x - 32}" y="${lk.y - 20}" width="64" height="52" rx="10" fill="${p.panel}" stroke="${p.hi}" stroke-width="2.6"/></g>`)
+      out.push(`<circle cx="${lk.x}" cy="${lk.y + 2}" r="5" fill="${p.hi}"/><path d="M${lk.x} ${lk.y + 6} V${lk.y + 18}" stroke="${p.hi}" stroke-width="3.6" stroke-linecap="round"/>`)
+      const s0 = lk.x + 54
+      const unit = (xr - 12 - s0) / 15
+      out.push(`<path d="M${lk.x + 34} ${lk.y} H${xr}" stroke="${p.line}" stroke-width="1.8"/>`)
+      const at = [0, 1, 3, 7, 15].map((k) => n(s0 + k * unit))
+      at.forEach((x, i) => {
+        if (i > 0) {
+          const h = n(18 + (x - at[i - 1]) * 0.42)
+          out.push(`<path d="M${at[i - 1]} ${lk.y - 22} Q ${n((at[i - 1] + x) / 2)} ${n(lk.y - 22 - h)} ${x} ${lk.y - 22}" fill="none" stroke="${p.soft}" stroke-width="2.2" stroke-dasharray="3 7" stroke-linecap="round"/>`)
+        }
+        out.push(`<rect x="${n(x - 4)}" y="${lk.y - 17}" width="8" height="34" rx="4" fill="${p.hi}" filter="url(#glow)"/>`)
+      })
+      const api = { x: 830, y: 150, w: 190, h: 120 }
+      out.push(`<rect x="${api.x}" y="${api.y}" width="${api.w}" height="${api.h}" rx="14" fill="${p.panel}" stroke="${p.alert}" stroke-width="2.6"/>`)
+      out.push(`<text x="${api.x + api.w / 2}" y="${api.y + 78}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="50" fill="${p.alert}">429</text>`)
+      out.push(`<path d="M${xl + 24} 210 H${api.x - 16}" stroke="${p.alert}" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>` + arrow(api.x - 12, 210, 0, p.alert, 9))
+      return out.join('\n')
+    },
+  },
 }
 
 function render(slug, { motif, palette, seed = 1 }) {
