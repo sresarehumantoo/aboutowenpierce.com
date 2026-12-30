@@ -84,7 +84,7 @@ A time stored on disk can also be wrong. If the system clock was set back by a d
 
 ## Too patient after a network drop
 
-After all that, the segment could be too careful. Every failed request went through the same growing wait, including the ones where no answer came back at all. If the network was down for a while, the wait climbed to 30 minutes. Once it was back, the segment could go on showing old numbers for up to that long.
+After all that, the segment could be too careful. Every failed request went through the same growing wait, including the ones where no answer came back at all. If the network was down for a while, the wait climbed to 30 minutes. Once the network was back, the segment could go on showing old numbers for up to that long.
 
 A 429 is the server asking for fewer requests. A connection that never got through isn't, and there's little to protect by waiting half an hour. Since v0.4.1, a request that gets no response is tried again after a minute. Rate limits and other error responses still get the growing wait.
 
