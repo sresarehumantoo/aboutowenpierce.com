@@ -57,7 +57,7 @@ For Claude Code's status line, in `~/.claude/settings.json`:
 }
 ```
 
-`claude-usage --line` prints the same kind of line for a shell prompt such as Starship, or for bars like waybar and polybar. The [README](https://github.com/sresarehumantoo/claude-usage#readme) covers every flag and plugin option.
+`claude-usage --line` prints the same kind of line for a shell prompt such as Starship, or for bars like waybar and polybar (set `NO_COLOR=1` for bars that don't read ANSI colors). The [README](https://github.com/sresarehumantoo/claude-usage#readme) covers every flag and plugin option.
 
 ## How it works
 
@@ -71,8 +71,8 @@ The segment can also follow Claude Code to another machine. Over SSH, tmux only 
 
 - **It never refreshes the login.** Refreshing would rotate the refresh token and log Claude Code out. If the token has expired, claude-usage says so, and starting `claude` once fixes it.
 - **Old numbers are marked.** When a fetch fails, the last response is still shown for up to a day, with a trailing `?` in the one-line output. A limit that has reset since the last fetch shows `?` instead of its old percentage. For scripts, `--no-stale` makes a run fail instead of printing cached data.
-- **Failures are remembered too.** A failed request is written next to the cache, so the next redraw waits instead of retrying. The first versions got this wrong, which is [a post of its own](/blog/my-status-bar-kept-its-own-rate-limit-tripped/).
-- **The token goes to one place.** It's sent only to the Anthropic API, and redirects are refused so it can't follow one elsewhere. The cache holds the response, and the failure record holds only a short hash of the token.
+- **Failures are remembered too.** A failed request is written next to the cache, so the next redraw waits instead of retrying. The first version didn't do this, which is [a post of its own](/blog/my-status-bar-kept-its-own-rate-limit-tripped/).
+- **The token goes to one place.** It's sent only to the Anthropic API, and redirects are refused so it can't follow one elsewhere. The cache holds the response. The failure record next to it identifies the token only by a short hash.
 - **The cache directory has to be private.** On Linux and macOS, a cache directory that belongs to another user, or that others can write to, is refused. A symlinked one is refused everywhere.
 - **API text is untrusted.** tmux gives sequences like `#[...]` a meaning in a status line, and the model names come from an undocumented API. In the tmux segment they are cut down to lowercase letters, digits and dashes, and control characters are stripped from every label the tool prints.
 
